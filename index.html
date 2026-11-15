@@ -109,10 +109,10 @@ button{cursor:pointer;touch-action:manipulation}
 .av{width:50px;height:50px;border-radius:17px;flex:none;display:grid;place-items:center;font-weight:800;font-size:17px;background:#3368e633;color:var(--blu-chiaro);box-shadow:inset 0 1px 0 #ffffff26}
 .cl.debt .av{background:#ef3b3333;color:var(--rosso-chiaro)}
 .cl.paid .av{background:#22b06c33;color:var(--verde-chiaro)}
-.cl .nm{flex:1;min-width:0;font-size:20px;font-weight:650;font-weight:600;overflow-wrap:anywhere;line-height:1.25}
+.cl .nm{flex:1;min-width:0;font-size:20px;font-weight:600;overflow-wrap:anywhere;line-height:1.25}
 .cl .nm small{display:block;font-size:16px;font-weight:500;color:var(--grigio);margin-top:2px}
 .cl .v{text-align:right;flex:none}
-.cl .v b{display:block;font-size:20px;font-weight:750;font-weight:700}
+.cl .v b{display:block;font-size:20px;font-weight:700}
 .cl .v small{display:block;font-size:15px;color:var(--grigio)}
 .cl.debt .v b{color:var(--rosso-chiaro)}
 .cl.paid .v b{color:var(--verde-chiaro)}
@@ -187,7 +187,7 @@ button{cursor:pointer;touch-action:manipulation}
   background:linear-gradient(180deg,#1a2758f2,#0d1638f7);border:1px solid #ffffff24;border-bottom:0;box-shadow:inset 0 1px 0 #ffffff33;
   animation:up .26s cubic-bezier(.2,.85,.2,1)}
 .sheet .grip{width:44px;height:5px;border-radius:3px;background:#ffffff40;margin:0 auto 14px}
-.sheet h3{font-size:24px;font-weight:800;line-height:1.2;margin-bottom:6px;letter-spacing:-.01em}
+.sheet h3{font-size:24px;font-weight:800;line-height:1.2;margin-bottom:12px;letter-spacing:-.01em}
 .sheet p{font-size:19px;color:var(--grigio);margin-bottom:16px}
 .sheet .who{display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:12px;border-radius:22px;background:#ffffff12;border:1px solid #ffffff1a}
 .sheet .who .av{background:#ffffff26;color:#fff}
@@ -354,7 +354,7 @@ const PIN_KEY = "credito_pin";
 let pin = null;
 try { pin = localStorage.getItem(PIN_KEY); } catch(e) {}
 let clienti = [], prodotti = [], frequenti = [], corrente = null, ordine = "az";
-let titolare = null, titolareFino = 0;   // PIN titolare tenuto in memoria per 5 minuti
+let titolare = null, titolareFino = 0, posLista = 0;   // PIN titolare tenuto in memoria per 5 minuti
 
 const $ = s => document.querySelector(s);
 const wide = () => matchMedia("(min-width:900px)").matches;
@@ -379,7 +379,7 @@ function giorno(d){
   return s[0].toUpperCase()+s.slice(1);
 }
 const ora = d => d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
-const quandoBreve = d => giorno(d).replace(/^(Oggi|Ieri)$/, m=>m.toLowerCase()) + " alle " + ora(d);
+const quandoBreve = d => giorno(d).toLowerCase() + " alle " + ora(d);
 
 async function rpc(fn, args = {}){
   const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {
@@ -403,6 +403,15 @@ function avviso(titolo, sotto, err){
   setTimeout(()=>d.remove(), err ? 3500 : 2200);
 }
 const offline = () => avviso("Non salvato", "Manca la connessione a internet. Riprova.", true);
+const NOTA_MAX = 200, IMPORTO_MAX = 99999;
+async function pinNonValido(){
+  try{
+    const r = await rpc("accedi");
+    if(r==="ok") return avviso("Non salvato", "Riprova tra un attimo.", true);
+    if(r==="bloccato") return avviso("App bloccata per 10 minuti", "Qualcuno ha sbagliato il PIN troppe volte.", true);
+  }catch(e){ return offline(); }
+  esci();
+}
 
 /* intro: le due metà dello stemma si uniscono, poi il logo vola in testata */
 function intro(){
@@ -433,10 +442,13 @@ function vista(v){
   $("#app").classList.add("on");
   if(v==="login") return;
   if(!wide()){
+    const eraHome = !$("#home").classList.contains("hidden");
+    if(eraHome && v==="detail") posLista = scrollY;
     $("#home").classList.toggle("hidden", v!=="home");
     $("#detail").classList.toggle("hidden", v!=="detail");
-    window.scrollTo(0,0);
+    window.scrollTo(0, v==="home" ? posLista : 0);
   }
+  navSolida();
 }
 addEventListener("resize", () => {
   if($("#app").classList.contains("hidden")) return;
@@ -455,11 +467,19 @@ function pinPad(box, onFull){
   const dots = box.querySelector(".dots"), pad = box.querySelector(".pad");
   const draw = () => dots.innerHTML = [0,1,2,3].map(i=>`<span class="${i<v.length?"on":""}"></span>`).join("");
   pad.innerHTML = ["1","2","3","4","5","6","7","8","9","","0","del"].map(k => k==="del" ? `<button class="t" data-k="del">Cancella</button>` : k==="" ? `<span></span>` : `<button data-k="${k}">${k}</button>`).join("");
+  let occupato = false;
   const press = k => {
+    if(occupato) return;
     const msg = box.querySelector(".msg"); if(msg) msg.textContent = "";
     if(k==="del") v = v.slice(0,-1); else if(v.length<4) v += k;
     draw();
-    if(v.length===4){ const val = v; setTimeout(()=>onFull(val, () => { v=""; draw(); dots.classList.remove("shake"); void dots.offsetWidth; dots.classList.add("shake"); }), 120); }
+    if(v.length===4){
+      const val = v; occupato = true;
+      setTimeout(async () => {
+        try{ await onFull(val, () => { v=""; draw(); dots.classList.remove("shake"); void dots.offsetWidth; dots.classList.add("shake"); }); }
+        finally{ occupato = false; }
+      }, 120);
+    }
   };
   pad.onclick = e => { const k = e.target.closest("button")?.dataset.k; if(k) press(k); };
   draw();
@@ -501,7 +521,7 @@ function chiediTitolare(motivo, onOk){
       pinPad(el.querySelector(".pinbox"), async (val, sbagliato) => {
         try{
           const r = await rpc("verifica_titolare",{p_admin:val});
-          if(r===null) return esci();
+          if(r===null) return pinNonValido();
           if(r==="ok"){ titolare = val; titolareFino = Date.now() + 5*60e3; onOk(val); }
           else { el.querySelector(".msg").textContent = r==="bloccato" ? "Troppi tentativi. Aspetta 10 minuti." : "PIN del titolare sbagliato."; sbagliato(); }
         }catch(e){ offline(); sbagliato(); }
@@ -513,7 +533,8 @@ function chiediTitolare(motivo, onOk){
 async function carica(){
   try{
     const [r, p, f] = await Promise.all([rpc("elenco_clienti"), rpc("elenco_prodotti"), rpc("importi_frequenti").catch(()=>[])]);
-    if(!Array.isArray(r)) return esci();
+    if(!Array.isArray(r)) return pinNonValido();
+    if(!r.length && clienti.length){ const a = await rpc("accedi").catch(()=>null); if(a!=="ok") return a==="bloccato" ? avviso("App bloccata per 10 minuti", "Qualcuno ha sbagliato il PIN troppe volte.", true) : esci(); }
     clienti = r.map(c => ({...c, saldo:Number(c.saldo)}));
     prodotti = Array.isArray(p) ? p.map(x=>({...x, prezzo:Number(x.prezzo)})) : [];
     frequenti = Array.isArray(f) ? f.map(x=>Number(x.importo)) : [];
@@ -582,9 +603,8 @@ function disegnaLista(){
     if(!k || k===tUltima) return; tUltima = k;
     const sez = document.getElementById("sez-" + k); if(!sez) return;
     const box = wide() ? $("#home") : null;
-    const off = sez.offsetTop - (wide() ? 70 : 70 + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--safe-t"))||0));
     if(box) box.scrollTo({top: sez.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 66});
-    else window.scrollTo({top: sez.getBoundingClientRect().top + scrollY - 76 - (window.visualViewport ? 0 : 0)});
+    else window.scrollTo({top: sez.getBoundingClientRect().top + scrollY - 76});
     if(!bubble){ bubble = document.createElement("div"); bubble.className = "bubble glass"; document.body.appendChild(bubble); }
     bubble.textContent = k;
     if(navigator.vibrate) navigator.vibrate(8);
@@ -605,6 +625,7 @@ try { const o = localStorage.getItem("credito_ordine"); if(o){ ordine = o; docum
 
 /* barra in alto che diventa di vetro scorrendo */
 function navSolida(){
+  if(!$("#nav-home")) return;
   const yH = wide() ? $("#home").scrollTop : scrollY, yD = wide() ? $("#detail").scrollTop : scrollY;
   $("#nav-home").classList.toggle("solid", yH > 40);
   $("#nav-detail").classList.toggle("solid", yD > 40);
@@ -619,7 +640,7 @@ $("#q-clr").onclick = e => { e.preventDefault(); $("#q").value = ""; disegnaList
 $("#btn-new").onclick = () => foglioCliente(null);
 
 $("#btn-settings").onclick = () => foglio(`
-  <h3>Impostazioni</h3><p>Le voci con il lucchetto chiedono il PIN del titolare.</p>
+  <h3>Impostazioni</h3>
   <div class="stack">
     <button class="btn vetro" data-a="listino">🔒 Listino prezzi</button>
     <button class="btn vetro" data-a="registro">🔒 Righe annullate</button>
@@ -666,8 +687,9 @@ async function caricaMovimenti(){
   const id = corrente.id;
   try{
     const r = await rpc("movimenti_cliente",{p_cliente:id});
-    if(!Array.isArray(r)) return esci();
+    if(!Array.isArray(r)) return pinNonValido();
     if(!corrente || corrente.id!==id) return;
+    if(!r.length && Math.abs(corrente.saldo)>0.004){ const a = await rpc("accedi").catch(()=>null); if(a!=="ok") return pinNonValido(); }
     corrente.saldo = r.filter(m=>!m.annullato).reduce((s,m)=>s+(m.tipo==="debito"?1:-1)*Number(m.importo),0);
     const c = clienti.find(x=>x.id===id); if(c){ c.saldo = corrente.saldo; disegnaLista(); }
     disegnaTesta();
@@ -692,24 +714,25 @@ async function caricaMovimenti(){
 $("#mv").onclick = e => {
   const b = e.target.closest(".x"); if(!b) return;
   const riattiva = b.dataset.off==="true";
-  const vecchio = !riattiva && (Date.now() - new Date(b.dataset.c).getTime() > 5*60e3);
+  const vecchio = Date.now() - new Date(b.dataset.c).getTime() > 5*60e3;
+  const motivo = riattiva ? "Questa riga ha più di 5 minuti: per rimetterla serve il titolare." : "Questa riga ha più di 5 minuti: per annullarla serve il titolare.";
   const esegui = async adminPin => {
     try{
       const r = await rpc("annulla_movimento",{p_id:b.dataset.id,p_annullato:!riattiva,p_admin:adminPin||null});
-      if(r===null) return esci();
-      if(r==="serve_titolare") return chiediTitolare("Questa riga ha più di 5 minuti: per annullarla serve il titolare.", esegui);
-      if(r==="titolare_errato"){ titolare = null; return avviso("PIN del titolare sbagliato", "La riga non è stata annullata.", true); }
+      if(r===null) return pinNonValido();
+      if(r==="serve_titolare") return chiediTitolare(motivo, esegui);
+      if(r==="titolare_errato"){ titolare = null; chiudi(); return avviso("PIN del titolare sbagliato", "La riga non è stata cambiata.", true); }
       chiudi(); avviso(riattiva ? "Riga rimessa" : "Riga annullata");
       await caricaMovimenti();
-    }catch(err){ offline(); }
+    }catch(err){ offline(); document.querySelectorAll(".sheet [data-ok]").forEach(x=>x.disabled=false); }
   };
   foglio(`<h3>${riattiva?"Rimettere":"Annullare"} questa riga?</h3>
-    <p>${esc(b.dataset.t)}, ${eur(b.dataset.v)}.<br>${riattiva?"Tornerà a contare nel conto.":"Non conterà più nel conto, ma resta scritta nello storico."}${vecchio?"<br><b>Ha più di 5 minuti: servirà il PIN del titolare.</b>":""}</p>
+    <p>${esc(b.dataset.t)}, ${eur(b.dataset.v)}.<br>${riattiva?"Tornerà a contare nel conto.":"Non conterà più nel conto, ma resta scritta nello storico."}${vecchio?"<br><b>Servirà il PIN del titolare.</b>":""}</p>
     <div class="pair"><button class="btn vetro" data-x>No</button><button class="btn ${riattiva?"blu":"rosso"}" data-ok>${riattiva?"Sì, rimetti":"Sì, annulla"}</button></div>`, el => {
       el.querySelector("[data-x]").onclick = chiudi;
       el.querySelector("[data-ok]").onclick = ev => {
         ev.currentTarget.disabled = true;
-        if(vecchio) chiediTitolare("Questa riga ha più di 5 minuti: per annullarla serve il titolare.", esegui);
+        if(vecchio) chiediTitolare(motivo, esegui);
         else esegui();
       };
   });
@@ -718,10 +741,13 @@ $("#mv").onclick = e => {
 $("#btn-back").onclick = () => { vista("home"); carica(); };
 $("#btn-debt").onclick = () => foglioImporto("debito");
 $("#btn-pay").onclick = () => foglioImporto("pagamento");
-$("#btn-all").onclick = () => {
+$("#btn-all").onclick = async () => {
+  $("#btn-all").disabled = true;
+  await caricaMovimenti();
+  disegnaTesta();
   const s = corrente.saldo; if(!(s>0.004)) return;
   foglio(`${testaCliente("Ha pagato tutto?")}
-    <div class="display"><span>€</span><b class="tab">${fmt(s)}</b></div>
+    <div class="display small"><div class="res tab">${eur(s)}</div></div>
     <p>Il conto torna a zero.</p>
     <div class="pair"><button class="btn vetro" data-x>No</button><button class="btn verde" data-ok>Sì, ha pagato</button></div>`, el => {
       el.querySelector("[data-x]").onclick = chiudi;
@@ -729,7 +755,7 @@ $("#btn-all").onclick = () => {
   });
 };
 $("#btn-edit").onclick = () => foglio(`
-  <h3>Modifica ${esc(corrente.nome)}</h3><p>&nbsp;</p>
+  <h3>Modifica ${esc(corrente.nome)}</h3>
   <div class="stack">
     <button class="btn vetro" data-a="nome">Cambia nome o descrizione</button>
     <button class="btn vetro" data-a="arch">Togli dalla lista</button>
@@ -745,7 +771,7 @@ $("#btn-edit").onclick = () => foglio(`
           e2.querySelector("[data-ok]").onclick = async () => {
             try{
               const r = await rpc("modifica_cliente",{p_cliente:corrente.id,p_nome:corrente.nome,p_riconosci:corrente.riconosci||null,p_archiviato:true});
-              if(r===null) return esci();
+              if(r===null) return pinNonValido();
               const nome = corrente.nome;
               chiudi(); corrente = null; $("#detail").classList.add("none");
               vista("home"); await carica(); avviso("Tolto dalla lista", nome);
@@ -757,9 +783,11 @@ $("#btn-edit").onclick = () => foglio(`
 
 async function registra(tipo, importo, nota){
   const nome = corrente.nome;
+  if(nota && nota.length > NOTA_MAX) nota = nota.slice(0, NOTA_MAX - 1) + "…";
+  if(!(importo > 0) || importo > IMPORTO_MAX){ document.querySelectorAll(".sheet button").forEach(b=>b.disabled=false); return avviso("Importo non valido", "Controlla la cifra.", true); }
   try{
     const r = await rpc("nuovo_movimento",{p_cliente:corrente.id,p_tipo:tipo,p_importo:importo,p_nota:nota||null});
-    if(!r) return esci();
+    if(!r) return pinNonValido();
     chiudi();
     if(tipo==="debito") avviso("Aggiunti " + eur(importo), "al conto di " + nome);
     else if(nota==="saldo") avviso(nome + " ha pagato tutto", "Il conto è a zero");
@@ -802,7 +830,7 @@ function calcolatrice(box, onChange, conOperazioni = true){
   const tasti = conOperazioni
     ? [["7"],["8"],["9"],["del","fn"],["4"],["5"],["6"],["×","op"],["1"],["2"],["3"],["+","op tall"],["C","fn"],["0"],[","]]
     : [["7"],["8"],["9"],["4"],["5"],["6"],["1"],["2"],["3"],[","],["0"],["del","fn"]];
-  box.className = conOperazioni ? "calc" : "calc"; box.style.gridTemplateColumns = conOperazioni ? "" : "repeat(3,1fr)";
+  box.className = "calc"; box.style.gridTemplateColumns = conOperazioni ? "" : "repeat(3,1fr)";
   box.innerHTML = tasti.map(([k,c]) => `<button data-k="${k}" class="${c||""}" aria-label="${k==="del"?"Cancella ultima cifra":k==="C"?"Cancella tutto":k==="×"?"Per":k==="+"?"Più":k}">${k==="del"?DEL:k}</button>`).join("");
   const ultimo = () => expr.split(OPS).pop();
   const emit = () => onChange(calcola(expr), expr);
@@ -823,7 +851,12 @@ function calcolatrice(box, onChange, conOperazioni = true){
   };
   box.onclick = e => { const k = e.target.closest("button")?.dataset.k; if(k) premi(k); };
   return {
-    aggiungi(numero){ const t = String(numero).replace(".", ","); if(expr && !OPS.test(expr.slice(-1))) expr += "+"; expr += t.replace(/,00$/,""); emit(); },
+    aggiungi(numero){
+      const t = String(numero);
+      if(expr.endsWith(",")) expr = expr.slice(0,-1);
+      const u = ultimo();
+      if(u==="0" || u==="") expr = expr.slice(0, expr.length - u.length);
+      else expr += "+"; expr += t.replace(/,00$/,""); emit(); },
     set(v){ expr = v; emit(); }
   };
 }
@@ -859,8 +892,9 @@ function foglioImporto(tipo){
         disp.textContent = eur(n);
         disp.classList.toggle("ph", !(n>0));
         ex.textContent = modo==="tasti" && OPS.test(expr) ? mostraExpr(expr) + " =" : modo==="tasti" && expr ? mostraExpr(expr) : "";
-        ok.disabled = !(n>0);
-        ok.textContent = n>0 ? (d ? "Aggiungi " : "Conferma ") + eur(n) : (d ? "Aggiungi" : "Conferma");
+        const troppo = n > IMPORTO_MAX;
+        ok.disabled = !(n>0) || troppo;
+        ok.textContent = troppo ? "Cifra troppo alta" : n>0 ? (d ? "Aggiungi " : "Conferma ") + eur(n) : (d ? "Aggiungi" : "Conferma");
         el.querySelectorAll(".seg2 button").forEach(b=>b.classList.toggle("on", b.dataset.m===modo));
         el.querySelector("#m-listino").classList.toggle("hidden", modo!=="listino");
         el.querySelector("#m-tasti").classList.toggle("hidden", modo!=="tasti");
@@ -931,13 +965,13 @@ function foglioCliente(c){
         try{
           if(nuovo){
             const r = await rpc("nuovo_cliente",{p_nome:nome,p_riconosci:r2||null});
-            if(r===null) return esci();
+            if(r===null) return pinNonValido();
             if(r==="doppio"){ ok.disabled=false; return avviso("Nome già usato", "Aggiungi una parola per distinguerlo.", true); }
             $("#q").value = "";
             await carica(); chiudi(); apri(r); avviso("Cliente aggiunto", nome);
           } else {
             const r = await rpc("modifica_cliente",{p_cliente:c.id,p_nome:nome,p_riconosci:r2||null,p_archiviato:false});
-            if(r===null) return esci();
+            if(r===null) return pinNonValido();
             if(r==="doppio"){ ok.disabled=false; return avviso("Nome già usato", "Aggiungi una parola per distinguerlo.", true); }
             corrente.nome = nome; corrente.riconosci = r2||null;
             await carica(); chiudi(); disegnaTesta(); avviso("Salvato", nome);
@@ -978,7 +1012,7 @@ function foglioProdotto(p){
         if(!(prezzo>0)) return avviso("Manca il prezzo", "Scrivilo con i tasti.", true);
         try{
           const r = await rpc("salva_prodotto",{p_admin:titolare,p_id:p?.id||null,p_nome:nome,p_prezzo:prezzo});
-          if(r===null) return esci();
+          if(r===null) return pinNonValido();
           if(r!=="ok"){ titolare=null; return avviso("PIN del titolare scaduto", "Riapri il listino.", true); }
           await carica(); foglioListino(); avviso("Salvato", nome + " " + eur(prezzo));
         }catch(e){ offline(); }
@@ -992,7 +1026,7 @@ function foglioProdotto(p){
             e2.querySelector("[data-ok]").onclick = async () => {
               try{
                 const r = await rpc("elimina_prodotto",{p_admin:titolare,p_id:p.id});
-                if(r===null) return esci();
+                if(r===null) return pinNonValido();
                 await carica(); foglioListino(); avviso("Eliminato", p.nome);
               }catch(e){ offline(); }
             };
@@ -1033,7 +1067,7 @@ function foglioPin(quale){
         if(a!==b) return avviso("I due PIN sono diversi", "Riscrivili uguali.", true);
         try{
           const r = await rpc("cambia_pin",{p_admin:titolare,p_nuovo:a,p_quale:t?"titolare":"baristi"});
-          if(r===null) return esci();
+          if(r===null) return pinNonValido();
           if(r==="uguale") return avviso("PIN non valido", "Il PIN del titolare e quello dei baristi devono essere diversi.", true);
           if(r!=="ok"){ titolare=null; return avviso("Non salvato", "Riprova dalle impostazioni.", true); }
           if(t) titolare = a; else { pin = a; try { localStorage.setItem(PIN_KEY, pin); } catch(e) {} }
