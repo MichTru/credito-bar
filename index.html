@@ -44,12 +44,12 @@ button{cursor:pointer;touch-action:manipulation}
 /* ---------- intro ---------- */
 #intro{position:fixed;inset:0;z-index:100;background:var(--notte);overflow:hidden;cursor:pointer}
 #intro .half{position:absolute;inset:0}
-#intro .l{background:linear-gradient(160deg,#ff5148,#c42620 70%);clip-path:polygon(0 0,62% 0,38% 100%,0 100%);transform:translateX(-100%);animation:inL .75s cubic-bezier(.7,0,.2,1) .1s forwards}
-#intro .r{background:linear-gradient(200deg,#3b74f5,#142f86 70%);clip-path:polygon(62% 0,100% 0,100% 100%,38% 100%);transform:translateX(100%);animation:inR .75s cubic-bezier(.7,0,.2,1) .1s forwards}
+#intro .l{background:linear-gradient(160deg,#ff5148,#c42620 70%);clip-path:polygon(0 0,62% 0,38% 100%,0 100%);transform:translateX(-100%);animation:inL .5s cubic-bezier(.7,0,.2,1) forwards}
+#intro .r{background:linear-gradient(200deg,#3b74f5,#142f86 70%);clip-path:polygon(62% 0,100% 0,100% 100%,38% 100%);transform:translateX(100%);animation:inR .5s cubic-bezier(.7,0,.2,1) forwards}
 #intro .seam{position:absolute;inset:0;background:linear-gradient(112deg,transparent 49.4%,#ffffffcc 50%,transparent 50.6%);opacity:0;animation:seam .9s .75s ease-out forwards}
-#intro .halo{position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(#ffffff38,transparent 62%);opacity:0;animation:halo 1.2s .7s ease-out forwards}
+#intro .halo{position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(#ffffff38,transparent 62%);opacity:0;animation:halo .9s .25s ease-out forwards}
 #intro img{position:absolute;left:50%;top:50%;width:150px;margin:-102px 0 0 -75px;transform-origin:center;opacity:0;filter:drop-shadow(0 24px 40px #0009);
-  animation:crest .8s cubic-bezier(.2,.9,.25,1.12) .75s forwards}
+  animation:crest .45s cubic-bezier(.2,.9,.25,1.12) .2s forwards}
 #intro.fly .half,#intro.fly .seam,#intro.fly .halo{transition:opacity .45s ease;opacity:0}
 #intro.fly{background:transparent;transition:background .45s ease}
 @keyframes inL{to{transform:none}}
@@ -182,8 +182,11 @@ button{cursor:pointer;touch-action:manipulation}
 .blank{display:none}
 
 /* ---------- fogli ---------- */
-.veil{position:fixed;inset:0;z-index:20;background:#02061a99;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;animation:fade .16s}
-.sheet{width:100%;max-width:560px;max-height:100%;overflow-y:auto;border-radius:36px 36px 0 0;padding:10px 16px calc(16px + var(--safe-b));
+html.locked,html.locked body{overflow:hidden}
+html.locked body{position:fixed;left:0;right:0;width:100%}
+html.locked #home,html.locked #detail{overflow:hidden!important}
+.veil{overscroll-behavior:contain;position:fixed;inset:0;z-index:20;background:#02061a99;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;animation:fade .16s}
+.sheet{width:100%;max-width:560px;max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:36px 36px 0 0;padding:10px 16px calc(16px + var(--safe-b));
   background:linear-gradient(180deg,#1a2758f2,#0d1638f7);border:1px solid #ffffff24;border-bottom:0;box-shadow:inset 0 1px 0 #ffffff33;
   animation:up .26s cubic-bezier(.2,.85,.2,1)}
 .sheet .grip{width:44px;height:5px;border-radius:3px;background:#ffffff40;margin:0 auto 14px}
@@ -432,7 +435,7 @@ function intro(){
     setTimeout(() => { dest.style.visibility = ""; el.remove(); }, 640);
   };
   el.onclick = fine;
-  setTimeout(fine, ridotto ? 200 : 2200);
+  setTimeout(fine, ridotto ? 200 : 1400);
 }
 
 /* navigazione */
@@ -797,16 +800,33 @@ async function registra(tipo, importo, nota){
 }
 
 /* fogli */
+/* con un pannello aperto lo sfondo resta fermo (anche su iPhone) */
+let bloccoY = null;
+function bloccaSfondo(){
+  if(bloccoY!==null) return;
+  bloccoY = scrollY;
+  document.documentElement.classList.add("locked");
+  document.body.style.top = -bloccoY + "px";
+}
+function sbloccaSfondo(){
+  if(bloccoY===null) return;
+  document.documentElement.classList.remove("locked");
+  document.body.style.top = "";
+  window.scrollTo(0, bloccoY);
+  bloccoY = null;
+}
 function foglio(html, bind){
-  chiudi();
+  $("#sheet-root").innerHTML = "";
   const v = document.createElement("div");
   v.className = "veil";
   v.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="grip"></div>${html}</div>`;
   v.onclick = e => { if(e.target===v) chiudi(); };
   $("#sheet-root").appendChild(v);
+  bloccaSfondo();
+  v.addEventListener("touchmove", e => { const sh = v.querySelector(".sheet"); if(!sh.contains(e.target) || sh.scrollHeight <= sh.clientHeight) e.preventDefault(); }, {passive:false});
   bind && bind(v);
 }
-function chiudi(){ $("#sheet-root").innerHTML = ""; }
+function chiudi(){ $("#sheet-root").innerHTML = ""; sbloccaSfondo(); }
 addEventListener("keydown", e => { if(e.key==="Escape") chiudi(); });
 
 /* nome grande del cliente in cima ai fogli: evita scambi di persona */
