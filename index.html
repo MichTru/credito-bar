@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#070d24">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bar Stuoie">
@@ -92,11 +93,33 @@ button{cursor:pointer;touch-action:manipulation}
 .total b{display:block;font-size:50px;font-weight:800;letter-spacing:-.035em;line-height:1.1}
 .total b span{opacity:.55}
 .total .meta{font-size:16px;color:#ffffffb3;margin-top:2px}
+.stato{display:flex;align-items:center;gap:8px;margin:10px 20px 0;font-size:15px;font-weight:600;color:var(--grigio)}
+.stato i{width:9px;height:9px;border-radius:50%;background:var(--verde-chiaro);flex:none}
+.stato.ko{color:#ffd0cd}.stato.ko i{background:#ff8f88}
+.stato button{margin-left:auto;padding:7px 14px;border-radius:16px;background:#ffffff1f;color:#fff;font-size:15px;font-weight:700}
+.retry{margin-top:16px;padding:13px 24px;border-radius:20px;background:#fff;color:#0b1433;font-size:17px;font-weight:700}
+.total .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--riga)}
+.total .stats div{min-width:0}
+.total .stats small{font-size:14px;color:var(--grigio)}
+.total .stats b{font-size:21px;letter-spacing:-.02em}
+.total .stats .alert b{color:var(--rosso-chiaro)}
+.filters{display:flex;gap:8px;padding:14px 16px 2px;overflow-x:auto;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;height:42px;padding:0 16px;border-radius:21px;font-size:16px;font-weight:700;color:#ffffffcc;background:#ffffff14;border:1px solid var(--vetro-bordo)}
+.filters button.on{background:#fff;color:#0b1433}
+.filters button span{opacity:.6;font-weight:600;margin-left:5px}
+.badge{display:inline-block;margin-top:5px;padding:3px 9px;border-radius:11px;background:#ef3b3333;color:var(--rosso-chiaro);font-size:14px;font-weight:800}
+.help-btn{width:46px;padding:0;justify-content:center;font-size:21px;font-weight:800}
+.aiuto{display:flex;flex-direction:column;gap:14px;text-align:left}
+.aiuto .passo{display:flex;gap:13px;align-items:flex-start}
+.aiuto .n{width:34px;height:34px;flex:none;border-radius:12px;display:grid;place-items:center;background:#3368e633;color:var(--blu-chiaro);font-weight:800}
+.aiuto b{display:block;font-size:18px}
+.aiuto p{color:var(--grigio);font-size:16px;line-height:1.45;margin-top:2px}
 
 .sortbar{display:flex;align-items:center;gap:10px;padding:18px 16px 6px}
 .sortbar span{flex:1;font-size:17px;color:var(--grigio)}
 .seg{display:flex;padding:4px;border-radius:22px;gap:2px}
-.seg button{height:40px;padding:0 16px;border-radius:18px;font-size:16px;font-weight:600;color:#ffffffcc}
+.seg button{height:40px;padding:0 13px;border-radius:18px;font-size:16px;font-weight:600;color:#ffffffcc}
 .seg button.on{background:#fff;color:#0b1433;box-shadow:0 4px 12px #0004}
 
 .list{padding:0 16px 0 16px}
@@ -179,6 +202,19 @@ button{cursor:pointer;touch-action:manipulation}
 .mv .x{height:40px;padding:0 12px;border-radius:14px;border:1.5px solid #ffffff38;font-size:15px;font-weight:600;flex:none}
 .mv .x:active{background:#ffffff22}
 .tools{padding:28px 16px 0}
+.ccard .dstats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid #ffffff2e}
+.ccard .dstats small{display:block;font-size:14px;color:#ffffffb3}
+.ccard .dstats b{display:block;font-size:20px;letter-spacing:-.02em;margin-top:2px}
+.hint{margin:14px 16px 0;padding:15px 18px;border-radius:22px;font-size:17px;line-height:1.45;color:#ffe1de;background:#ef3b3326;border:1px solid #ef3b3359}
+.hint.ok{color:#d8ffe9;background:#22b06c26;border-color:#22b06c59}
+.hint b{color:#fff}
+.mv-filters{display:flex;gap:8px;padding:0 16px 12px}
+.mv-filters button{height:42px;padding:0 16px;border-radius:21px;font-size:16px;font-weight:700;color:#ffffffcc;background:#ffffff14;border:1px solid var(--vetro-bordo)}
+.mv-filters button.on{background:#fff;color:#0b1433}
+.mv-total{margin:12px 20px 0;color:var(--grigio);font-size:16px;font-weight:600}
+.sheet .aid{font-size:16px;color:var(--grigio);line-height:1.45;margin:-4px 2px 12px}
+.sheet .aid b{color:#fff}
+.login-hint{margin-top:14px;color:var(--grigio);font-size:16px;text-align:center}
 .blank{display:none}
 
 /* ---------- fogli ---------- */
@@ -260,6 +296,52 @@ html.locked #home,html.locked #detail{overflow:hidden!important}
 @keyframes up{from{transform:translateY(70px);opacity:0}}
 @keyframes fade{from{opacity:0}}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
+
+/* ---------- UX/UI pass: bancone veloce, gerarchia chiara ---------- */
+.aurora{opacity:.55}
+.big-title{font-size:34px}
+.subtitle{padding:2px 20px 0;color:var(--grigio);font-size:17px}
+.total{border-radius:26px;background:linear-gradient(160deg,#ffffff26,#ffffff0d)}
+.sect{text-transform:uppercase;font-size:13px;letter-spacing:.09em}
+.cl{padding:0;min-height:84px}
+.cl-main{display:flex;align-items:center;gap:14px;flex:1;min-width:0;padding:13px 6px 13px 16px;text-align:left}
+.cl .quick{width:52px;height:52px;flex:none;margin-right:12px;border-radius:17px;display:grid;place-items:center;
+  background:linear-gradient(180deg,#ff5a51,#d42b24);color:#fff;font-size:28px;font-weight:600;box-shadow:0 8px 20px #d42b2455}
+.cl .quick:active{transform:scale(.94)}
+.skel{height:84px;margin:0 0 1px;background:linear-gradient(100deg,#ffffff10 40%,#ffffff22 50%,#ffffff10 60%);background-size:200% 100%;animation:shimmer 1.2s infinite}
+.skel:first-child{border-radius:24px 24px 0 0}.skel:last-child{border-radius:0 0 24px 24px}
+@keyframes shimmer{to{background-position:-200% 0}}
+.acts .pair2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts .pair2 .btn{min-height:62px;font-size:18px;padding:10px 12px}
+#btn-remind{min-height:54px;font-size:18px}
+.mv .x{color:#ffb3ad;border-color:#ef3b3366}
+.sheet .pair{position:sticky;bottom:0;padding-top:10px;background:linear-gradient(180deg,transparent,#0d1638 38%)}
+.prod{position:relative;min-height:78px;border-radius:20px;background:linear-gradient(180deg,#ffffff1f,#ffffff0d);border:2px solid transparent;overflow:hidden}
+.prod.on{border-color:#ff8f88;background:#ef3b332e}
+.prod .main{width:100%;min-height:78px;padding:12px 14px 34px;text-align:left}
+.prod .main b{display:block;font-size:19px;line-height:1.2}
+.prod .main span{font-size:16px;color:var(--grigio)}
+.prod .step{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:6px}
+.prod .step button{width:38px;height:38px;border-radius:13px;background:#ffffff26;color:#fff;font-size:22px;font-weight:700;display:grid;place-items:center}
+.prod .step button:active{background:#ffffff45}
+.prod .step b{min-width:24px;text-align:center;font-size:18px}
+.done{inset:auto 14px calc(96px + var(--safe-b)) 14px;padding:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+.done div{max-width:520px;margin:0 auto;border-radius:24px;padding:16px 18px;display:flex;align-items:center;gap:14px;text-align:left;box-shadow:0 18px 44px #000a;pointer-events:auto}
+.done i{width:48px;height:48px;flex:none;margin:0}
+.done i svg{width:26px;height:26px}
+.done b{font-size:20px}
+.done span{font-size:16px;margin-top:1px}
+@media (min-width:900px){.done{left:auto;right:24px;width:420px}}
+
+
+/* correzione stepper listino: niente regole ereditate dai vecchi pulsanti */
+.prod{min-height:96px}
+.prod .main{min-height:96px;padding:13px 14px 48px}
+.prod .step{left:10px;right:10px;bottom:9px;justify-content:space-between}
+.prod .step button{width:42px;height:40px;min-height:40px;padding:0;border-radius:14px;background:#ffffff30}
+.prod .step .n{position:static;min-width:34px;height:34px;border-radius:17px;display:grid;place-items:center;background:var(--rosso);color:#fff;font-size:18px;font-weight:800;padding:0 8px}
+.sheet .pair{background:#0d1638;padding:12px 2px 6px;border-radius:24px 24px 0 0;box-shadow:0 -14px 28px #0d1638}
+
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
 
 /* tablet: elenco e cliente affiancati */
@@ -295,6 +377,7 @@ html.locked #home,html.locked #detail{overflow:hidden!important}
   <div class="dots"></div>
   <div class="pad"></div>
   <div class="msg"></div>
+  <p class="login-hint">PIN dimenticato? Chiedi al titolare:<br>può cambiarlo dalle impostazioni.</p>
 </section>
 
 <div id="app" class="hidden">
@@ -302,15 +385,24 @@ html.locked #home,html.locked #detail{overflow:hidden!important}
     <div class="nav" id="nav-home">
       <img class="brand" src="logo-white.png" alt="Bar Stuoie">
       <div class="mini">Clienti</div>
+      <button class="pill glass help-btn" id="btn-help" aria-label="Aiuto: come funziona">?</button>
       <button class="pill glass" id="btn-settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Impostazioni</button>
     </div>
-    <h1 class="big-title">Clienti</h1>
-    <div class="total glass"><small>Totale da incassare</small><b class="tab" id="tot">€ 0<span>,00</span></b><div class="meta" id="tot-meta"></div></div>
+    <h1 class="big-title">Conti</h1><p class="subtitle">Chi deve pagare, in un colpo d'occhio. Il + rosso segna subito sul conto.</p>
+    <div class="total glass"><small>Totale da incassare</small><b class="tab" id="tot">€ 0<span>,00</span></b><div class="meta" id="tot-meta"></div><div class="stats" id="tot-stats"></div></div>
+    <div class="stato" id="stato" role="status"><i></i><span id="stato-txt">Caricamento…</span><button id="btn-refresh" type="button">Aggiorna</button></div>
+    <div class="filters" id="filters" role="tablist" aria-label="Filtra i clienti">
+      <button data-f="tutti" class="on">Tutti<span data-n="tutti"></span></button>
+      <button data-f="devono">Devono pagare<span data-n="devono"></span></button>
+      <button data-f="fermi">Fermi da 14+ giorni<span data-n="fermi"></span></button>
+      <button data-f="pari">In pari<span data-n="pari"></span></button>
+      <button data-f="credito">A credito<span data-n="credito"></span></button>
+    </div>
     <div class="sortbar">
       <span id="count"></span>
-      <div class="seg glass" role="tablist"><button class="on" data-s="az">A–Z</button><button data-s="rec">Recenti</button></div>
+      <div class="seg glass" role="tablist"><button class="on" data-s="az">A–Z</button><button data-s="rec">Recenti</button><button data-s="imp">Importo</button></div>
     </div>
-    <div class="list" id="list"><div class="loading">Caricamento…</div></div>
+    <div class="list" id="list"><div class="grp glass"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
     <div class="rail glass hidden" id="rail"></div>
     <div class="dock"><div class="in">
       <label class="search glass">
@@ -335,14 +427,22 @@ html.locked #home,html.locked #detail{overflow:hidden!important}
         <div class="ric" id="d-ric"></div>
         <div class="lab" id="d-state"></div>
         <div class="bal tab" id="d-bal"></div>
+        <div class="dstats" id="d-stats"></div>
       </div>
+      <div class="hint hidden" id="d-hint"></div>
       <div class="acts">
         <button class="btn rosso" id="btn-debt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Aggiungi al conto</button>
-        <button class="btn verde" id="btn-pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 12h14"/></svg>Ha pagato una parte</button>
-        <button class="btn blu" id="btn-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="all-txt">Ha pagato tutto</span></button>
+        <div class="pair2"><button class="btn verde" id="btn-pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 12h14"/></svg>Ha pagato una parte</button>
+        <button class="btn blu" id="btn-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="all-txt">Ha pagato tutto</span></button></div>
+        <button class="btn vetro hidden" id="btn-remind">Prepara promemoria da inviare</button>
       </div>
       <div class="sec">Storico</div>
-      <div class="mvs glass" id="mv"></div>
+      <div class="mv-filters" id="mv-filters">
+        <button data-mf="tutti" class="on">Tutto</button>
+        <button data-mf="debito">Segnati</button>
+        <button data-mf="pagamento">Pagamenti</button>
+      </div>
+      <div class="mvs glass" id="mv"></div><div class="mv-total" id="mv-total"></div>
     </div>
     <div class="blank"><img src="logo-white.png" alt=""><span>Tocca un nome nella lista</span></div>
   </section>
@@ -386,14 +486,18 @@ const ora = d => d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})
 const quandoBreve = d => giorno(d).toLowerCase() + " alle " + ora(d);
 
 async function rpc(fn, args = {}){
-  const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {
-    method:"POST", cache:"no-store",
-    headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"},
-    body: JSON.stringify({p_pin: pin, ...args})
-  });
-  if(!r.ok) throw new Error((await r.text()) || r.status);
-  const t = await r.text();
-  return t ? JSON.parse(t) : null;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 12000);
+  try{
+    const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {
+      method:"POST", cache:"no-store", signal: ctrl.signal,
+      headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"},
+      body: JSON.stringify({p_pin: pin, ...args})
+    });
+    if(!r.ok) throw new Error((await r.text()) || r.status);
+    const t = await r.text();
+    return t ? JSON.parse(t) : null;
+  } finally { clearTimeout(timer); }
 }
 
 /* conferma grande al centro dello schermo */
@@ -401,8 +505,10 @@ function avviso(titolo, sotto, err){
   document.querySelectorAll(".done").forEach(x=>x.remove());
   const d = document.createElement("div");
   d.className = "done" + (err ? " err" : "");
-  d.innerHTML = `<div><i>${err?CROSS:CHECK}</i><b>${esc(titolo)}</b>${sotto?`<span>${esc(sotto)}</span>`:""}</div>`;
+  d.innerHTML = `<div><i>${err?CROSS:CHECK}</i><div><b>${esc(titolo)}</b>${sotto?`<span>${esc(sotto)}</span>`:""}</div></div>`;
+  d.setAttribute("role","status");
   d.onclick = () => d.remove();
+  if(navigator.vibrate) navigator.vibrate(err ? [40,40,40] : 25);
   document.body.appendChild(d);
   setTimeout(()=>d.remove(), err ? 3500 : 2200);
 }
@@ -534,17 +640,35 @@ function chiediTitolare(motivo, onOk){
 }
 
 /* elenco */
+let caricato = false;
+function stato(ok, txt){
+  const el = $("#stato"); if(!el) return;
+  el.classList.toggle("ko", !ok);
+  $("#stato-txt").textContent = txt;
+}
 async function carica(){
   try{
-    const [r, p, f] = await Promise.all([rpc("elenco_clienti"), rpc("elenco_prodotti"), rpc("importi_frequenti").catch(()=>[])]);
+    const [r, p, f] = await Promise.all([
+      rpc("elenco_clienti"),
+      rpc("elenco_prodotti").catch(()=>null),
+      rpc("importi_frequenti").catch(()=>[])
+    ]);
     if(!Array.isArray(r)) return pinNonValido();
     if(!r.length && clienti.length){ const a = await rpc("accedi").catch(()=>null); if(a!=="ok") return a==="bloccato" ? avviso("App bloccata per 10 minuti", "Qualcuno ha sbagliato il PIN troppe volte.", true) : esci(); }
     clienti = r.map(c => ({...c, saldo:Number(c.saldo)}));
-    prodotti = Array.isArray(p) ? p.map(x=>({...x, prezzo:Number(x.prezzo)})) : [];
+    if(Array.isArray(p)) prodotti = p.map(x=>({...x, prezzo:Number(x.prezzo)}));
     frequenti = Array.isArray(f) ? f.map(x=>Number(x.importo)) : [];
+    caricato = true;
+    stato(true, "Aggiornato alle " + ora(new Date()));
     disegnaLista();
     if(corrente){ const c = clienti.find(x=>x.id===corrente.id); if(c){ corrente = {...corrente, ...c}; disegnaTesta(); } }
-  }catch(e){}
+  }catch(e){
+    stato(false, caricato ? "Connessione assente: vedi l'ultimo aggiornamento" : "Connessione assente");
+    if(!caricato){
+      $("#list").innerHTML = `<div class="empty"><b>Non riesco a caricare i conti</b>Controlla la connessione del telefono, poi riprova.<br><button class="retry" id="btn-retry" type="button">Riprova</button></div>`;
+      $("#btn-retry").onclick = () => { $("#list").innerHTML = `<div class="loading">Caricamento…</div>`; carica(); };
+    }
+  }
 }
 
 const LETTERE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
@@ -557,34 +681,61 @@ function gruppoTempo(iso){
   return giorni < 7 ? "Questa settimana" : giorni < 31 ? "Questo mese" : "Più di un mese fa";
 }
 
+let filtro = "tutti";
+const giorniDa = iso => iso ? Math.floor((Date.now() - Date.parse(iso)) / 864e5) : null;
+const fermo = c => c.saldo > 0.004 && (giorniDa(c.ultimo) ?? 0) >= 14;
+function ultimoTesto(c){
+  const g = giorniDa(c.ultimo);
+  if(g === null) return "mai segnato";
+  if(g <= 0) return "ultimo movimento oggi";
+  if(g === 1) return "ultimo movimento ieri";
+  return "ultimo movimento " + g + " giorni fa";
+}
 function disegnaLista(){
   const aperti = clienti.filter(c=>c.saldo>0.004);
+  const fermi = clienti.filter(fermo);
+  const aCredito = clienti.filter(c=>c.saldo<-0.004);
   { const [i,d] = fmt(aperti.reduce((s,c)=>s+c.saldo,0)).split(","); $("#tot").innerHTML = `€ ${i}<span>,${d}</span>`; }
   $("#tot-meta").textContent = aperti.length ? `${aperti.length} ${aperti.length===1?"cliente deve":"clienti devono"} pagare` : "Nessuno deve pagare";
+  $("#tot-stats").innerHTML = `
+    <div><small>Conti aperti</small><b>${aperti.length}</b></div>
+    <div class="${fermi.length?"alert":""}"><small>Fermi 14+ giorni</small><b>${fermi.length ? eur(fermi.reduce((s,c)=>s+c.saldo,0)) : "—"}</b></div>
+    <div><small>A credito</small><b>${aCredito.length ? eur(-aCredito.reduce((s,c)=>s+c.saldo,0)) : "—"}</b></div>`;
+  const conteggi = {tutti: clienti.length, devono: aperti.length, fermi: fermi.length,
+    pari: clienti.filter(c=>Math.abs(c.saldo)<=0.004).length, credito: aCredito.length};
+  document.querySelectorAll("#filters [data-n]").forEach(el => el.textContent = conteggi[el.dataset.n] ?? "");
   $("#count").textContent = clienti.length + (clienti.length===1 ? " cliente" : " clienti");
   const q = norm($("#q").value);
   $("#q-clr").classList.toggle("hidden", !q);
   let l = clienti.filter(c => norm(c.nome + " " + (c.riconosci||"")).includes(q));
+  if(filtro==="devono") l = l.filter(c=>c.saldo>0.004);
+  else if(filtro==="fermi") l = l.filter(fermo);
+  else if(filtro==="pari") l = l.filter(c=>Math.abs(c.saldo)<=0.004);
+  else if(filtro==="credito") l = l.filter(c=>c.saldo<-0.004);
   if(ordine==="az") l.sort((a,b)=>a.nome.localeCompare(b.nome,"it",{sensitivity:"base"}));
+  else if(ordine==="imp") l.sort((a,b)=>b.saldo-a.saldo || a.nome.localeCompare(b.nome,"it"));
   else l.sort((a,b)=>(b.ultimo?Date.parse(b.ultimo):0)-(a.ultimo?Date.parse(a.ultimo):0) || a.nome.localeCompare(b.nome,"it"));
-  const indice = ordine==="az" && !q && l.length > 8;
+  const indice = ordine==="az" && filtro==="tutti" && !q && l.length > 8;
   $("#list").classList.toggle("indexed", indice);
   $("#rail").classList.toggle("hidden", !indice);
   if(!l.length){
     $("#list").innerHTML = q ? `<div class="empty"><b>Nessuno si chiama “${esc($("#q").value.trim())}”</b>Controlla il nome o aggiungilo con Nuovo.</div>`
-      : `<div class="empty"><b>Non ci sono ancora clienti</b>Tocca “Nuovo” in basso a destra.</div>`;
+      : filtro!=="tutti" ? `<div class="empty"><b>Nessuno in questo gruppo</b>Buona notizia. Tocca “Tutti” per vedere l'elenco completo.</div>`
+      : `<div class="empty"><b>Non ci sono ancora clienti</b>Tocca “Nuovo” in basso a destra, oppure il “?” in alto per la guida.</div>`;
     return;
   }
   const riga = c => {
     const cls = c.saldo>0.004 ? "debt" : c.saldo<-0.004 ? "paid" : "zero";
     const sel = corrente && corrente.id===c.id && wide() ? " sel" : "";
     const v = cls==="debt" ? `<b>${eur(c.saldo)}</b><small>da pagare</small>` : cls==="paid" ? `<b>${eur(-c.saldo)}</b><small>a credito</small>` : `<b>In pari</b>`;
-    return `<button class="cl ${cls}${sel}" data-id="${c.id}"><span class="av">${esc(iniziali(c.nome))}</span>
-      <span class="nm">${esc(c.nome)}${c.riconosci?`<small>${esc(c.riconosci)}</small>`:""}</span><span class="v tab">${v}</span>${ARROW}</button>`;
+    const sotto = [c.riconosci, ultimoTesto(c)].filter(Boolean).join(" · ");
+    return `<div class="cl ${cls}${sel}" data-id="${c.id}"><button class="cl-main" data-open="${c.id}" aria-label="Apri il conto di ${esc(c.nome)}"><span class="av">${esc(iniziali(c.nome))}</span>
+      <span class="nm">${esc(c.nome)}<small>${esc(sotto)}</small>${fermo(c)?`<span class="badge">Fermo da ${giorniDa(c.ultimo)} giorni</span>`:""}</span><span class="v tab">${v}</span></button>
+      <button class="quick" data-add="${c.id}" aria-label="Segna subito sul conto di ${esc(c.nome)}">+</button></div>`;
   };
   const gruppi = [];
   for(const c of l){
-    const k = ordine==="az" ? lettera(c.nome) : gruppoTempo(c.ultimo);
+    const k = ordine==="az" ? lettera(c.nome) : ordine==="imp" ? "Dal conto più alto" : gruppoTempo(c.ultimo);
     let g = gruppi[gruppi.length-1];
     if(!g || g.k!==k){ g = {k, items:[]}; gruppi.push(g); }
     g.items.push(c);
@@ -638,24 +789,35 @@ addEventListener("scroll", navSolida, {passive:true});
 $("#home").addEventListener("scroll", navSolida, {passive:true});
 $("#detail").addEventListener("scroll", navSolida, {passive:true});
 
-$("#list").onclick = e => { const id = e.target.closest(".cl")?.dataset.id; if(id) apri(id); };
+$("#list").onclick = e => {
+  const add = e.target.closest("[data-add]")?.dataset.add;
+  if(add){ apri(add); foglioImporto("debito"); return; }
+  const id = e.target.closest("[data-open]")?.dataset.open;
+  if(id) apri(id);
+};
 $("#q").oninput = disegnaLista;
 $("#q-clr").onclick = e => { e.preventDefault(); $("#q").value = ""; disegnaLista(); };
 $("#btn-new").onclick = () => foglioCliente(null);
+$("#btn-help").onclick = foglioAiuto;
+$("#filters").onclick = e => { const b = e.target.closest("[data-f]"); if(!b) return; filtro = b.dataset.f; document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on", x===b)); disegnaLista(); };
 
 $("#btn-settings").onclick = () => foglio(`
   <h3>Impostazioni</h3>
   <div class="stack">
+    <button class="btn vetro" data-a="aiuto">Come funziona</button>
     <button class="btn vetro" data-a="listino">🔒 Listino prezzi</button>
     <button class="btn vetro" data-a="registro">🔒 Righe annullate</button>
+    <button class="btn vetro" data-a="export">🔒 Scarica i conti (CSV)</button>
     <button class="btn vetro" data-a="pin">🔒 Cambia PIN dei baristi</button>
     <button class="btn vetro" data-a="pint">🔒 Cambia PIN del titolare</button>
     <button class="btn vetro" data-a="esci">Esci da questo telefono</button>
     <button class="btn vetro" data-x>Chiudi</button>
   </div>`, el => {
     el.querySelector("[data-x]").onclick = chiudi;
+    el.querySelector("[data-a=aiuto]").onclick = foglioAiuto;
     el.querySelector("[data-a=listino]").onclick = () => chiediTitolare("Per modificare il listino prezzi.", foglioListino);
     el.querySelector("[data-a=registro]").onclick = () => chiediTitolare("Per vedere le righe annullate.", foglioRegistro);
+    el.querySelector("[data-a=export]").onclick = () => chiediTitolare("Per scaricare l'elenco dei conti.", esportaConti);
     el.querySelector("[data-a=pin]").onclick = () => chiediTitolare("Per cambiare il PIN dei baristi.", () => foglioPin("baristi"));
     el.querySelector("[data-a=pint]").onclick = () => chiediTitolare("Per cambiare il PIN del titolare.", () => foglioPin("titolare"));
     el.querySelector("[data-a=esci]").onclick = () => foglio(`
@@ -663,6 +825,23 @@ $("#btn-settings").onclick = () => foglio(`
       <div class="pair"><button class="btn vetro" data-x>No</button><button class="btn rosso" data-ok>Sì, esci</button></div>`, e2 => {
         e2.querySelector("[data-x]").onclick = chiudi; e2.querySelector("[data-ok]").onclick = esci; });
   });
+
+
+/* guida rapida: aiuti per chi sta al bancone */
+function foglioAiuto(){
+  const passi = [
+    ["Segna un conto", "Cerca il nome in basso, toccalo, poi “Aggiungi al conto”. Dal listino tocchi i prodotti; con la calcolatrice puoi fare anche 5 × 1,30."],
+    ["Quando paga", "“Ha pagato una parte” per un acconto, “Ha pagato tutto” per chiudere. Il saldo si aggiorna subito e la riga resta nello storico."],
+    ["Hai sbagliato riga?", "Nello storico tocca “Annulla” su quella riga. Entro 5 minuti lo fai tu; dopo serve il PIN del titolare. Niente viene cancellato davvero: resta scritto che è stata annullata."],
+    ["Conti fermi", "Chi deve pagare e non si muove da 14 giorni o più ha il cartellino rosso “Fermo”. Col filtro in alto li vedi tutti insieme: sono quelli da sollecitare con gentilezza."],
+    ["Senza connessione", "Se in alto leggi “Connessione assente”, non segnare: senza rete niente viene salvato. Segna sul foglio e inserisci quando torna, oppure tocca Aggiorna."],
+    ["PIN", "Il PIN dei baristi resta su questo telefono. Listino, PIN e scarico conti chiedono il PIN del titolare, che conosce solo lui."],
+  ];
+  foglio(`<h3>Come funziona</h3>
+    <div class="aiuto">${passi.map(([t,d],i)=>`<div class="passo"><span class="n">${i+1}</span><div><b>${t}</b><p>${d}</p></div></div>`).join("")}</div>
+    <button class="btn blu block" data-x style="margin-top:16px">Ho capito</button>`,
+    el => { el.querySelector("[data-x]").onclick = chiudi; });
+}
 
 /* cliente */
 async function apri(id){
@@ -685,6 +864,54 @@ function disegnaTesta(){
   { const [i,d] = fmt(Math.abs(s)).split(","); $("#d-bal").innerHTML = `€ ${i}<span>,${d}</span>`; }
   $("#btn-all").disabled = !(s>0.004);
   $("#all-txt").textContent = s>0.004 ? "Ha pagato tutto: " + eur(s) : "Ha pagato tutto";
+  $("#btn-remind").classList.toggle("hidden", !(s>0.004));
+  const hint = $("#d-hint");
+  if(fermo(corrente)){
+    hint.className = "hint";
+    hint.innerHTML = `<b>Conto fermo da ${giorniDa(corrente.ultimo)} giorni.</b> Quando passa, un promemoria gentile: sotto trovi il testo già pronto da inviare.`;
+  } else if(s < -0.004){
+    hint.className = "hint ok";
+    hint.innerHTML = `<b>Ha ${eur(-s)} a credito.</b> Le prossime consumazioni si scalano da lì: segna normalmente, il saldo si aggiorna da solo.`;
+  } else hint.className = "hint hidden";
+}
+
+let movimenti = [], filtroMov = "tutti";
+function disegnaStats(){
+  const oraD = new Date();
+  const mese = movimenti.filter(m=>!m.annullato && new Date(m.creato).getMonth()===oraD.getMonth() && new Date(m.creato).getFullYear()===oraD.getFullYear());
+  const segnati = mese.filter(m=>m.tipo==="debito").reduce((s,m)=>s+Number(m.importo),0);
+  const pagati = mese.filter(m=>m.tipo!=="debito").reduce((s,m)=>s+Number(m.importo),0);
+  const ultimo = movimenti.find(m=>!m.annullato);
+  $("#d-stats").innerHTML = `
+    <div><small>Segnati questo mese</small><b>${eur(segnati)}</b></div>
+    <div><small>Pagati questo mese</small><b>${eur(pagati)}</b></div>
+    <div><small>Ultimo movimento</small><b>${ultimo ? giorno(new Date(ultimo.creato)) : "—"}</b></div>`;
+}
+function disegnaMovimenti(){
+  disegnaStats();
+  const l = movimenti.filter(m => filtroMov==="tutti" || m.tipo===filtroMov);
+  const attive = l.filter(m=>!m.annullato);
+  const totSegnati = attive.filter(m=>m.tipo==="debito").reduce((s,m)=>s+Number(m.importo),0);
+  const totPagati = attive.filter(m=>m.tipo!=="debito").reduce((s,m)=>s+Number(m.importo),0);
+  $("#mv-total").textContent = movimenti.length
+    ? `In questa vista: segnati ${eur(totSegnati)} · pagamenti ${eur(totPagati)} (le righe annullate non contano)`
+    : "";
+  if(!movimenti.length){ $("#mv").innerHTML = `<div class="empty"><b>Ancora niente</b>Quando segni qualcosa, compare qui con giorno e ora.</div>`; return; }
+  if(!l.length){ $("#mv").innerHTML = `<div class="empty"><b>Niente in questa vista</b>Tocca “Tutto” per vedere l'intero storico.</div>`; return; }
+  let html = "", last = "";
+  for(const m of l){
+    const d = new Date(m.creato), g = giorno(d);
+    if(g!==last){ html += `<div class="day">${g}</div>`; last = g; }
+    const deb = m.tipo==="debito";
+    const titolo = deb ? (m.nota || "Aggiunto al conto") : (m.nota==="saldo" ? "Ha pagato tutto" : m.nota ? "Ha pagato (" + m.nota + ")" : "Ha pagato");
+    const ann = m.annullato ? ` · annullato${m.annullato_da==="titolare"?" dal titolare":""}${m.annullato_il?" "+quandoBreve(new Date(m.annullato_il)):""}` : "";
+    html += `<div class="mv ${m.annullato?"off":""}">
+      <span class="nm"><b>${esc(titolo)}</b><small>ore ${ora(d)}${ann}</small></span>
+      <span class="v tab ${deb?"debt":"paid"}">${deb?"+ ":"− "}${eur(m.importo)}</span>
+      <button class="x" data-id="${m.id}" data-off="${m.annullato}" data-t="${esc(titolo)}" data-v="${m.importo}" data-c="${m.creato}">${m.annullato?"Ripristina":"Annulla"}</button>
+    </div>`;
+  }
+  $("#mv").innerHTML = html;
 }
 
 async function caricaMovimenti(){
@@ -694,24 +921,11 @@ async function caricaMovimenti(){
     if(!Array.isArray(r)) return pinNonValido();
     if(!corrente || corrente.id!==id) return;
     if(!r.length && Math.abs(corrente.saldo)>0.004){ const a = await rpc("accedi").catch(()=>null); if(a!=="ok") return pinNonValido(); }
+    movimenti = r;
     corrente.saldo = r.filter(m=>!m.annullato).reduce((s,m)=>s+(m.tipo==="debito"?1:-1)*Number(m.importo),0);
     const c = clienti.find(x=>x.id===id); if(c){ c.saldo = corrente.saldo; disegnaLista(); }
     disegnaTesta();
-    if(!r.length){ $("#mv").innerHTML = `<div class="empty">Ancora niente. Quando segni qualcosa, compare qui.</div>`; return; }
-    let html = "", last = "";
-    for(const m of r){
-      const d = new Date(m.creato), g = giorno(d);
-      if(g!==last){ html += `<div class="day">${g}</div>`; last = g; }
-      const deb = m.tipo==="debito";
-      const titolo = deb ? (m.nota || "Aggiunto al conto") : (m.nota==="saldo" ? "Ha pagato tutto" : m.nota ? "Ha pagato (" + m.nota + ")" : "Ha pagato");
-      const ann = m.annullato ? ` · annullato${m.annullato_da==="titolare"?" dal titolare":""}${m.annullato_il?" "+quandoBreve(new Date(m.annullato_il)):""}` : "";
-      html += `<div class="mv ${m.annullato?"off":""}">
-        <span class="nm"><b>${esc(titolo)}</b><small>ore ${ora(d)}${ann}</small></span>
-        <span class="v tab ${deb?"debt":"paid"}">${deb?"+ ":"− "}${eur(m.importo)}</span>
-        <button class="x" data-id="${m.id}" data-off="${m.annullato}" data-t="${esc(titolo)}" data-v="${m.importo}" data-c="${m.creato}">${m.annullato?"Ripristina":"Annulla"}</button>
-      </div>`;
-    }
-    $("#mv").innerHTML = html;
+    disegnaMovimenti();
   }catch(e){ offline(); }
 }
 
@@ -743,6 +957,18 @@ $("#mv").onclick = e => {
 };
 
 $("#btn-back").onclick = () => { vista("home"); carica(); };
+$("#mv-filters").onclick = e => { const b = e.target.closest("[data-mf]"); if(!b) return; filtroMov = b.dataset.mf; document.querySelectorAll("#mv-filters button").forEach(x=>x.classList.toggle("on", x===b)); disegnaMovimenti(); };
+$("#btn-remind").onclick = async () => {
+  const nome = corrente.nome.split(" ")[0];
+  const testo = `Ciao ${nome}, sono del Bar Stuoie. Quando passi, hai un conto aperto di ${eur(corrente.saldo)}. Grazie!`;
+  try{
+    if(navigator.share){ await navigator.share({text: testo}); return; }
+    throw new Error("no-share");
+  }catch(e){
+    try{ await navigator.clipboard.writeText(testo); avviso("Promemoria copiato", "Incollalo dove vuoi inviarlo"); }
+    catch(_){ foglio(`<h3>Promemoria pronto</h3><p>${esc(testo)}</p><button class="btn blu block" data-x>Chiudi</button>`, el=>{ el.querySelector("[data-x]").onclick = chiudi; }); }
+  }
+};
 $("#btn-debt").onclick = () => foglioImporto("debito");
 $("#btn-pay").onclick = () => foglioImporto("pagamento");
 $("#btn-all").onclick = async () => {
@@ -869,7 +1095,8 @@ addEventListener("keydown", e => { if(e.key==="Escape") chiudi(); });
 
 /* nome grande del cliente in cima ai fogli: evita scambi di persona */
 function testaCliente(domanda){
-  return `<div class="who"><span class="av">${esc(iniziali(corrente.nome))}</span><div><b>${esc(corrente.nome)}</b>${corrente.riconosci?`<small>${esc(corrente.riconosci)}</small>`:""}</div></div><h3>${domanda}</h3>`;
+  const saldo = corrente.saldo>0.004 ? `Deve pagare ${eur(corrente.saldo)}` : corrente.saldo<-0.004 ? `A credito di ${eur(-corrente.saldo)}` : "È in pari";
+  return `<div class="who"><span class="av">${esc(iniziali(corrente.nome))}</span><div><b>${esc(corrente.nome)}</b><small>${esc([corrente.riconosci, saldo].filter(Boolean).join(" · "))}</small></div></div><h3>${domanda}</h3>`;
 }
 
 /* calcolatrice: 7 8 9 in alto come le calcolatrici, con × e + per fare 5 × 1,30 */
@@ -930,9 +1157,10 @@ function foglioImporto(tipo){
 
   foglio(`${testaCliente(d ? "Cosa aggiungi al conto?" : "Quanto ha pagato?")}
     <div class="display"><div class="expr" id="expr"></div><div class="res tab ph" id="disp">€ 0,00</div></div>
+    <p class="aid" id="f-aid"></p>
     ${conListino ? `<div class="seg2"><button data-m="listino">Dal listino</button><button data-m="tasti">Calcolatrice</button></div>` : ""}
     <div id="m-listino" class="${conListino?"":"hidden"}">
-      <div class="prods">${prodotti.map(p=>`<button data-p="${p.id}"><b>${esc(p.nome)}</b><span class="tab">${eur(p.prezzo)}</span><i class="n hidden"></i></button>`).join("")}</div>
+      <div class="prods">${prodotti.map(p=>`<div class="prod" data-prod="${p.id}"><button class="main" data-p="${p.id}" aria-label="Aggiungi ${esc(p.nome)}"><b>${esc(p.nome)}</b><span class="tab">${eur(p.prezzo)}</span></button><span class="step hidden"><button data-minus="${p.id}" aria-label="Togli uno">−</button><b class="n">0</b><button data-plus="${p.id}" aria-label="Aggiungi uno">+</button></span></div>`).join("")}</div>
       <div class="cart hidden"><span id="cart-txt"></span><button id="cart-clr">Svuota</button></div>
     </div>
     <div id="m-tasti" class="${conListino?"hidden":""}">
@@ -950,6 +1178,10 @@ function foglioImporto(tipo){
         disp.textContent = eur(n);
         disp.classList.toggle("ph", !(n>0));
         ex.textContent = modo==="tasti" && OPS.test(expr) ? mostraExpr(expr) + " =" : modo==="tasti" && expr ? mostraExpr(expr) : "";
+        const aid = el.querySelector("#f-aid");
+        if(!d && n > corrente.saldo + 0.004) aid.innerHTML = `<b>È più del conto:</b> resterà a credito di ${eur(n - corrente.saldo)}. Va bene se sta pagando in anticipo.`;
+        else if(modo==="listino") aid.innerHTML = `Tocca un prodotto per aggiungerlo; con <b>− e +</b> correggi la quantità senza ricominciare.`;
+        else aid.innerHTML = d ? `Importi rapidi qui sotto, oppure calcolatrice: puoi fare anche <b>5 × 1,30</b>.` : `Scrivi quanto ti ha dato davvero: il resto del conto resta segnato.`;
         const troppo = n > IMPORTO_MAX;
         ok.disabled = !(n>0) || troppo;
         ok.textContent = troppo ? "Cifra troppo alta" : n>0 ? (d ? "Aggiungi " : "Conferma ") + eur(n) : (d ? "Aggiungi" : "Conferma");
@@ -957,7 +1189,7 @@ function foglioImporto(tipo){
         el.querySelector("#m-listino").classList.toggle("hidden", modo!=="listino");
         el.querySelector("#m-tasti").classList.toggle("hidden", modo!=="tasti");
         if(conListino){
-          el.querySelectorAll(".prods button").forEach(b => { const q = carrello.get(b.dataset.p)||0; const i = b.querySelector(".n"); i.textContent = q; i.classList.toggle("hidden", !q); b.classList.toggle("on", q>0); });
+          el.querySelectorAll(".prod").forEach(b => { const q = carrello.get(b.dataset.prod)||0; b.querySelector(".n").textContent = q; b.querySelector(".step").classList.toggle("hidden", !q); b.classList.toggle("on", q>0); });
           el.querySelector(".cart").classList.toggle("hidden", !carrello.size);
           el.querySelector("#cart-txt").textContent = notaCarrello();
         }
@@ -966,7 +1198,12 @@ function foglioImporto(tipo){
       el.querySelector(".chips").onclick = e => { const q = e.target.closest("button")?.dataset.q; if(q) calc.aggiungi(fmt(Number(q))); };
       if(conListino){
         el.querySelector(".seg2").onclick = e => { const m = e.target.closest("button")?.dataset.m; if(m){ modo = m; show(); } };
-        el.querySelector(".prods").onclick = e => { const id = e.target.closest("button")?.dataset.p; if(!id) return; carrello.set(id, (carrello.get(id)||0)+1); show(); };
+        el.querySelector(".prods").onclick = e => {
+          const minus = e.target.closest("[data-minus]")?.dataset.minus;
+          if(minus){ const q = (carrello.get(minus)||0)-1; q>0 ? carrello.set(minus,q) : carrello.delete(minus); show(); return; }
+          const id = e.target.closest("[data-plus]")?.dataset.plus || e.target.closest("[data-p]")?.dataset.p;
+          if(!id) return; carrello.set(id, (carrello.get(id)||0)+1); show();
+        };
         el.querySelector("#cart-clr").onclick = () => { carrello.clear(); show(); };
       }
       el.querySelector("[data-x]").onclick = chiudi;
@@ -996,6 +1233,7 @@ function simili(nome, escludi){
 function foglioCliente(c){
   const nuovo = !c;
   foglio(`<h3>${nuovo?"Aggiungi un cliente":"Cambia nome o descrizione"}</h3>
+    <p class="aid">La descrizione <b>“come lo riconosci”</b> evita scambi tra omonimi: mestiere, paese, un dettaglio che al bancone capiscono tutti.</p>
     <label class="lbl" for="f-nome">Nome e cognome</label>
     <input class="field" id="f-nome" placeholder="Es. Mario Rossi" maxlength="80" value="${esc(c?.nome||"")}" autocomplete="off" autocapitalize="words">
     <label class="lbl" for="f-ric">Come lo riconosci</label>
@@ -1039,6 +1277,22 @@ function foglioCliente(c){
       controlla();
       setTimeout(()=>inp.focus(), 80);
   });
+}
+
+/* export saldi (titolare): copia di sicurezza leggibile in Excel */
+function esportaConti(){
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const righe = [["Cliente","Come lo riconosci","Saldo euro","Stato","Ultimo movimento"].join(";")];
+  [...clienti].sort((a,b)=>a.nome.localeCompare(b.nome,"it")).forEach(c => {
+    righe.push([q(c.nome), q(c.riconosci||""), c.saldo.toFixed(2).replace(".",","), q(c.saldo>0.004?"Deve pagare":c.saldo<-0.004?"A credito":"In pari"), q(c.ultimo?new Date(c.ultimo).toLocaleString("it-IT"):"")].join(";"));
+  });
+  const blob = new Blob(["\ufeff" + righe.join("\r\n")], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "conti-bar-stuoie-" + new Date().toISOString().slice(0,10) + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  chiudi(); avviso("Conti scaricati", clienti.length + " clienti");
 }
 
 /* listino prezzi (titolare) */
@@ -1137,6 +1391,10 @@ function foglioPin(quale){
 }
 
 /* avvio + aggiornamento automatico */
+$("#btn-refresh").onclick = () => { stato(true, "Aggiornamento…"); carica(); if(corrente) caricaMovimenti(); };
+addEventListener("offline", () => stato(false, "Connessione assente: non segnare finché non torna"));
+addEventListener("online", () => { if(pin) carica(); });
+if("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
 buildLogin();
 if(pin){ vista("home"); carica(); } else vista("login");
 intro();
