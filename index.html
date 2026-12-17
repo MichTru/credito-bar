@@ -202,6 +202,19 @@ button{cursor:pointer;touch-action:manipulation}
 .mv .x{height:40px;padding:0 12px;border-radius:14px;border:1.5px solid #ffffff38;font-size:15px;font-weight:600;flex:none}
 .mv .x:active{background:#ffffff22}
 .tools{padding:28px 16px 0}
+.ccard .dstats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid #ffffff2e}
+.ccard .dstats small{display:block;font-size:14px;color:#ffffffb3}
+.ccard .dstats b{display:block;font-size:20px;letter-spacing:-.02em;margin-top:2px}
+.hint{margin:14px 16px 0;padding:15px 18px;border-radius:22px;font-size:17px;line-height:1.45;color:#ffe1de;background:#ef3b3326;border:1px solid #ef3b3359}
+.hint.ok{color:#d8ffe9;background:#22b06c26;border-color:#22b06c59}
+.hint b{color:#fff}
+.mv-filters{display:flex;gap:8px;padding:0 16px 12px}
+.mv-filters button{height:42px;padding:0 16px;border-radius:21px;font-size:16px;font-weight:700;color:#ffffffcc;background:#ffffff14;border:1px solid var(--vetro-bordo)}
+.mv-filters button.on{background:#fff;color:#0b1433}
+.mv-total{margin:12px 20px 0;color:var(--grigio);font-size:16px;font-weight:600}
+.sheet .aid{font-size:16px;color:var(--grigio);line-height:1.45;margin:-4px 2px 12px}
+.sheet .aid b{color:#fff}
+.login-hint{margin-top:14px;color:var(--grigio);font-size:16px;text-align:center}
 .blank{display:none}
 
 /* ---------- fogli ---------- */
@@ -318,6 +331,7 @@ html.locked #home,html.locked #detail{overflow:hidden!important}
   <div class="dots"></div>
   <div class="pad"></div>
   <div class="msg"></div>
+  <p class="login-hint">PIN dimenticato? Chiedi al titolare:<br>può cambiarlo dalle impostazioni.</p>
 </section>
 
 <div id="app" class="hidden">
@@ -367,14 +381,22 @@ html.locked #home,html.locked #detail{overflow:hidden!important}
         <div class="ric" id="d-ric"></div>
         <div class="lab" id="d-state"></div>
         <div class="bal tab" id="d-bal"></div>
+        <div class="dstats" id="d-stats"></div>
       </div>
+      <div class="hint hidden" id="d-hint"></div>
       <div class="acts">
         <button class="btn rosso" id="btn-debt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Aggiungi al conto</button>
         <button class="btn verde" id="btn-pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 12h14"/></svg>Ha pagato una parte</button>
+        <button class="btn vetro hidden" id="btn-remind">Prepara promemoria da inviare</button>
         <button class="btn blu" id="btn-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="all-txt">Ha pagato tutto</span></button>
       </div>
       <div class="sec">Storico</div>
-      <div class="mvs glass" id="mv"></div>
+      <div class="mv-filters" id="mv-filters">
+        <button data-mf="tutti" class="on">Tutto</button>
+        <button data-mf="debito">Segnati</button>
+        <button data-mf="pagamento">Pagamenti</button>
+      </div>
+      <div class="mvs glass" id="mv"></div><div class="mv-total" id="mv-total"></div>
     </div>
     <div class="blank"><img src="logo-white.png" alt=""><span>Tocca un nome nella lista</span></div>
   </section>
@@ -788,6 +810,54 @@ function disegnaTesta(){
   { const [i,d] = fmt(Math.abs(s)).split(","); $("#d-bal").innerHTML = `€ ${i}<span>,${d}</span>`; }
   $("#btn-all").disabled = !(s>0.004);
   $("#all-txt").textContent = s>0.004 ? "Ha pagato tutto: " + eur(s) : "Ha pagato tutto";
+  $("#btn-remind").classList.toggle("hidden", !(s>0.004));
+  const hint = $("#d-hint");
+  if(fermo(corrente)){
+    hint.className = "hint";
+    hint.innerHTML = `<b>Conto fermo da ${giorniDa(corrente.ultimo)} giorni.</b> Quando passa, un promemoria gentile: sotto trovi il testo già pronto da inviare.`;
+  } else if(s < -0.004){
+    hint.className = "hint ok";
+    hint.innerHTML = `<b>Ha ${eur(-s)} a credito.</b> Le prossime consumazioni si scalano da lì: segna normalmente, il saldo si aggiorna da solo.`;
+  } else hint.className = "hint hidden";
+}
+
+let movimenti = [], filtroMov = "tutti";
+function disegnaStats(){
+  const oraD = new Date();
+  const mese = movimenti.filter(m=>!m.annullato && new Date(m.creato).getMonth()===oraD.getMonth() && new Date(m.creato).getFullYear()===oraD.getFullYear());
+  const segnati = mese.filter(m=>m.tipo==="debito").reduce((s,m)=>s+Number(m.importo),0);
+  const pagati = mese.filter(m=>m.tipo!=="debito").reduce((s,m)=>s+Number(m.importo),0);
+  const ultimo = movimenti.find(m=>!m.annullato);
+  $("#d-stats").innerHTML = `
+    <div><small>Segnati questo mese</small><b>${eur(segnati)}</b></div>
+    <div><small>Pagati questo mese</small><b>${eur(pagati)}</b></div>
+    <div><small>Ultimo movimento</small><b>${ultimo ? giorno(new Date(ultimo.creato)) : "—"}</b></div>`;
+}
+function disegnaMovimenti(){
+  disegnaStats();
+  const l = movimenti.filter(m => filtroMov==="tutti" || m.tipo===filtroMov);
+  const attive = l.filter(m=>!m.annullato);
+  const totSegnati = attive.filter(m=>m.tipo==="debito").reduce((s,m)=>s+Number(m.importo),0);
+  const totPagati = attive.filter(m=>m.tipo!=="debito").reduce((s,m)=>s+Number(m.importo),0);
+  $("#mv-total").textContent = movimenti.length
+    ? `In questa vista: segnati ${eur(totSegnati)} · pagamenti ${eur(totPagati)} (le righe annullate non contano)`
+    : "";
+  if(!movimenti.length){ $("#mv").innerHTML = `<div class="empty"><b>Ancora niente</b>Quando segni qualcosa, compare qui con giorno e ora.</div>`; return; }
+  if(!l.length){ $("#mv").innerHTML = `<div class="empty"><b>Niente in questa vista</b>Tocca “Tutto” per vedere l'intero storico.</div>`; return; }
+  let html = "", last = "";
+  for(const m of l){
+    const d = new Date(m.creato), g = giorno(d);
+    if(g!==last){ html += `<div class="day">${g}</div>`; last = g; }
+    const deb = m.tipo==="debito";
+    const titolo = deb ? (m.nota || "Aggiunto al conto") : (m.nota==="saldo" ? "Ha pagato tutto" : m.nota ? "Ha pagato (" + m.nota + ")" : "Ha pagato");
+    const ann = m.annullato ? ` · annullato${m.annullato_da==="titolare"?" dal titolare":""}${m.annullato_il?" "+quandoBreve(new Date(m.annullato_il)):""}` : "";
+    html += `<div class="mv ${m.annullato?"off":""}">
+      <span class="nm"><b>${esc(titolo)}</b><small>ore ${ora(d)}${ann}</small></span>
+      <span class="v tab ${deb?"debt":"paid"}">${deb?"+ ":"− "}${eur(m.importo)}</span>
+      <button class="x" data-id="${m.id}" data-off="${m.annullato}" data-t="${esc(titolo)}" data-v="${m.importo}" data-c="${m.creato}">${m.annullato?"Ripristina":"Annulla"}</button>
+    </div>`;
+  }
+  $("#mv").innerHTML = html;
 }
 
 async function caricaMovimenti(){
@@ -797,24 +867,11 @@ async function caricaMovimenti(){
     if(!Array.isArray(r)) return pinNonValido();
     if(!corrente || corrente.id!==id) return;
     if(!r.length && Math.abs(corrente.saldo)>0.004){ const a = await rpc("accedi").catch(()=>null); if(a!=="ok") return pinNonValido(); }
+    movimenti = r;
     corrente.saldo = r.filter(m=>!m.annullato).reduce((s,m)=>s+(m.tipo==="debito"?1:-1)*Number(m.importo),0);
     const c = clienti.find(x=>x.id===id); if(c){ c.saldo = corrente.saldo; disegnaLista(); }
     disegnaTesta();
-    if(!r.length){ $("#mv").innerHTML = `<div class="empty">Ancora niente. Quando segni qualcosa, compare qui.</div>`; return; }
-    let html = "", last = "";
-    for(const m of r){
-      const d = new Date(m.creato), g = giorno(d);
-      if(g!==last){ html += `<div class="day">${g}</div>`; last = g; }
-      const deb = m.tipo==="debito";
-      const titolo = deb ? (m.nota || "Aggiunto al conto") : (m.nota==="saldo" ? "Ha pagato tutto" : m.nota ? "Ha pagato (" + m.nota + ")" : "Ha pagato");
-      const ann = m.annullato ? ` · annullato${m.annullato_da==="titolare"?" dal titolare":""}${m.annullato_il?" "+quandoBreve(new Date(m.annullato_il)):""}` : "";
-      html += `<div class="mv ${m.annullato?"off":""}">
-        <span class="nm"><b>${esc(titolo)}</b><small>ore ${ora(d)}${ann}</small></span>
-        <span class="v tab ${deb?"debt":"paid"}">${deb?"+ ":"− "}${eur(m.importo)}</span>
-        <button class="x" data-id="${m.id}" data-off="${m.annullato}" data-t="${esc(titolo)}" data-v="${m.importo}" data-c="${m.creato}">${m.annullato?"Ripristina":"Annulla"}</button>
-      </div>`;
-    }
-    $("#mv").innerHTML = html;
+    disegnaMovimenti();
   }catch(e){ offline(); }
 }
 
@@ -846,6 +903,18 @@ $("#mv").onclick = e => {
 };
 
 $("#btn-back").onclick = () => { vista("home"); carica(); };
+$("#mv-filters").onclick = e => { const b = e.target.closest("[data-mf]"); if(!b) return; filtroMov = b.dataset.mf; document.querySelectorAll("#mv-filters button").forEach(x=>x.classList.toggle("on", x===b)); disegnaMovimenti(); };
+$("#btn-remind").onclick = async () => {
+  const nome = corrente.nome.split(" ")[0];
+  const testo = `Ciao ${nome}, sono del Bar Stuoie. Quando passi, hai un conto aperto di ${eur(corrente.saldo)}. Grazie!`;
+  try{
+    if(navigator.share){ await navigator.share({text: testo}); return; }
+    throw new Error("no-share");
+  }catch(e){
+    try{ await navigator.clipboard.writeText(testo); avviso("Promemoria copiato", "Incollalo dove vuoi inviarlo"); }
+    catch(_){ foglio(`<h3>Promemoria pronto</h3><p>${esc(testo)}</p><button class="btn blu block" data-x>Chiudi</button>`, el=>{ el.querySelector("[data-x]").onclick = chiudi; }); }
+  }
+};
 $("#btn-debt").onclick = () => foglioImporto("debito");
 $("#btn-pay").onclick = () => foglioImporto("pagamento");
 $("#btn-all").onclick = async () => {
@@ -972,7 +1041,8 @@ addEventListener("keydown", e => { if(e.key==="Escape") chiudi(); });
 
 /* nome grande del cliente in cima ai fogli: evita scambi di persona */
 function testaCliente(domanda){
-  return `<div class="who"><span class="av">${esc(iniziali(corrente.nome))}</span><div><b>${esc(corrente.nome)}</b>${corrente.riconosci?`<small>${esc(corrente.riconosci)}</small>`:""}</div></div><h3>${domanda}</h3>`;
+  const saldo = corrente.saldo>0.004 ? `Deve pagare ${eur(corrente.saldo)}` : corrente.saldo<-0.004 ? `A credito di ${eur(-corrente.saldo)}` : "È in pari";
+  return `<div class="who"><span class="av">${esc(iniziali(corrente.nome))}</span><div><b>${esc(corrente.nome)}</b><small>${esc([corrente.riconosci, saldo].filter(Boolean).join(" · "))}</small></div></div><h3>${domanda}</h3>`;
 }
 
 /* calcolatrice: 7 8 9 in alto come le calcolatrici, con × e + per fare 5 × 1,30 */
@@ -1033,6 +1103,7 @@ function foglioImporto(tipo){
 
   foglio(`${testaCliente(d ? "Cosa aggiungi al conto?" : "Quanto ha pagato?")}
     <div class="display"><div class="expr" id="expr"></div><div class="res tab ph" id="disp">€ 0,00</div></div>
+    <p class="aid" id="f-aid"></p>
     ${conListino ? `<div class="seg2"><button data-m="listino">Dal listino</button><button data-m="tasti">Calcolatrice</button></div>` : ""}
     <div id="m-listino" class="${conListino?"":"hidden"}">
       <div class="prods">${prodotti.map(p=>`<button data-p="${p.id}"><b>${esc(p.nome)}</b><span class="tab">${eur(p.prezzo)}</span><i class="n hidden"></i></button>`).join("")}</div>
@@ -1053,6 +1124,10 @@ function foglioImporto(tipo){
         disp.textContent = eur(n);
         disp.classList.toggle("ph", !(n>0));
         ex.textContent = modo==="tasti" && OPS.test(expr) ? mostraExpr(expr) + " =" : modo==="tasti" && expr ? mostraExpr(expr) : "";
+        const aid = el.querySelector("#f-aid");
+        if(!d && n > corrente.saldo + 0.004) aid.innerHTML = `<b>È più del conto:</b> resterà a credito di ${eur(n - corrente.saldo)}. Va bene se sta pagando in anticipo.`;
+        else if(modo==="listino") aid.innerHTML = `Tocca i prodotti: <b>puoi toccare più volte</b> lo stesso, il numero sul pulsante è la quantità.`;
+        else aid.innerHTML = d ? `Importi rapidi qui sotto, oppure calcolatrice: puoi fare anche <b>5 × 1,30</b>.` : `Scrivi quanto ti ha dato davvero: il resto del conto resta segnato.`;
         const troppo = n > IMPORTO_MAX;
         ok.disabled = !(n>0) || troppo;
         ok.textContent = troppo ? "Cifra troppo alta" : n>0 ? (d ? "Aggiungi " : "Conferma ") + eur(n) : (d ? "Aggiungi" : "Conferma");
@@ -1099,6 +1174,7 @@ function simili(nome, escludi){
 function foglioCliente(c){
   const nuovo = !c;
   foglio(`<h3>${nuovo?"Aggiungi un cliente":"Cambia nome o descrizione"}</h3>
+    <p class="aid">La descrizione <b>“come lo riconosci”</b> evita scambi tra omonimi: mestiere, paese, un dettaglio che al bancone capiscono tutti.</p>
     <label class="lbl" for="f-nome">Nome e cognome</label>
     <input class="field" id="f-nome" placeholder="Es. Mario Rossi" maxlength="80" value="${esc(c?.nome||"")}" autocomplete="off" autocapitalize="words">
     <label class="lbl" for="f-ric">Come lo riconosci</label>
