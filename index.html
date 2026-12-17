@@ -663,9 +663,12 @@ async function carica(){
     disegnaLista();
     if(corrente){ const c = clienti.find(x=>x.id===corrente.id); if(c){ corrente = {...corrente, ...c}; disegnaTesta(); } }
   }catch(e){
-    stato(false, caricato ? "Connessione assente: vedi l'ultimo aggiornamento" : "Connessione assente");
+    const senzaRete = !navigator.onLine;
+    stato(false, senzaRete
+      ? (caricato ? "Connessione assente: vedi l'ultimo aggiornamento" : "Connessione assente")
+      : "Server dei conti non raggiungibile: riprova tra poco");
     if(!caricato){
-      $("#list").innerHTML = `<div class="empty"><b>Non riesco a caricare i conti</b>Controlla la connessione del telefono, poi riprova.<br><button class="retry" id="btn-retry" type="button">Riprova</button></div>`;
+      $("#list").innerHTML = `<div class="empty"><b>Non riesco a caricare i conti</b>${senzaRete ? "Controlla la connessione del telefono, poi riprova." : "Il telefono è online, ma il server dei conti non risponde: potrebbe essere in pausa o in manutenzione."}<br><button class="retry" id="btn-retry" type="button">Riprova</button></div>`;
       $("#btn-retry").onclick = () => { $("#list").innerHTML = `<div class="loading">Caricamento…</div>`; carica(); };
     }
   }
