@@ -333,6 +333,15 @@ html.locked #home,html.locked #detail{overflow:hidden!important}
 .done span{font-size:16px;margin-top:1px}
 @media (min-width:900px){.done{left:auto;right:24px;width:420px}}
 
+
+/* correzione stepper listino: niente regole ereditate dai vecchi pulsanti */
+.prod{min-height:96px}
+.prod .main{min-height:96px;padding:13px 14px 48px}
+.prod .step{left:10px;right:10px;bottom:9px;justify-content:space-between}
+.prod .step button{width:42px;height:40px;min-height:40px;padding:0;border-radius:14px;background:#ffffff30}
+.prod .step .n{position:static;min-width:34px;height:34px;border-radius:17px;display:grid;place-items:center;background:var(--rosso);color:#fff;font-size:18px;font-weight:800;padding:0 8px}
+.sheet .pair{background:#0d1638;padding:12px 2px 6px;border-radius:24px 24px 0 0;box-shadow:0 -14px 28px #0d1638}
+
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
 
 /* tablet: elenco e cliente affiancati */
