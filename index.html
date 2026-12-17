@@ -296,6 +296,43 @@ html.locked #home,html.locked #detail{overflow:hidden!important}
 @keyframes up{from{transform:translateY(70px);opacity:0}}
 @keyframes fade{from{opacity:0}}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
+
+/* ---------- UX/UI pass: bancone veloce, gerarchia chiara ---------- */
+.aurora{opacity:.55}
+.big-title{font-size:34px}
+.subtitle{padding:2px 20px 0;color:var(--grigio);font-size:17px}
+.total{border-radius:26px;background:linear-gradient(160deg,#ffffff26,#ffffff0d)}
+.sect{text-transform:uppercase;font-size:13px;letter-spacing:.09em}
+.cl{padding:0;min-height:84px}
+.cl-main{display:flex;align-items:center;gap:14px;flex:1;min-width:0;padding:13px 6px 13px 16px;text-align:left}
+.cl .quick{width:52px;height:52px;flex:none;margin-right:12px;border-radius:17px;display:grid;place-items:center;
+  background:linear-gradient(180deg,#ff5a51,#d42b24);color:#fff;font-size:28px;font-weight:600;box-shadow:0 8px 20px #d42b2455}
+.cl .quick:active{transform:scale(.94)}
+.skel{height:84px;margin:0 0 1px;background:linear-gradient(100deg,#ffffff10 40%,#ffffff22 50%,#ffffff10 60%);background-size:200% 100%;animation:shimmer 1.2s infinite}
+.skel:first-child{border-radius:24px 24px 0 0}.skel:last-child{border-radius:0 0 24px 24px}
+@keyframes shimmer{to{background-position:-200% 0}}
+.acts .pair2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts .pair2 .btn{min-height:62px;font-size:18px;padding:10px 12px}
+#btn-remind{min-height:54px;font-size:18px}
+.mv .x{color:#ffb3ad;border-color:#ef3b3366}
+.sheet .pair{position:sticky;bottom:0;padding-top:10px;background:linear-gradient(180deg,transparent,#0d1638 38%)}
+.prod{position:relative;min-height:78px;border-radius:20px;background:linear-gradient(180deg,#ffffff1f,#ffffff0d);border:2px solid transparent;overflow:hidden}
+.prod.on{border-color:#ff8f88;background:#ef3b332e}
+.prod .main{width:100%;min-height:78px;padding:12px 14px 34px;text-align:left}
+.prod .main b{display:block;font-size:19px;line-height:1.2}
+.prod .main span{font-size:16px;color:var(--grigio)}
+.prod .step{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:6px}
+.prod .step button{width:38px;height:38px;border-radius:13px;background:#ffffff26;color:#fff;font-size:22px;font-weight:700;display:grid;place-items:center}
+.prod .step button:active{background:#ffffff45}
+.prod .step b{min-width:24px;text-align:center;font-size:18px}
+.done{inset:auto 14px calc(96px + var(--safe-b)) 14px;padding:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+.done div{max-width:520px;margin:0 auto;border-radius:24px;padding:16px 18px;display:flex;align-items:center;gap:14px;text-align:left;box-shadow:0 18px 44px #000a;pointer-events:auto}
+.done i{width:48px;height:48px;flex:none;margin:0}
+.done i svg{width:26px;height:26px}
+.done b{font-size:20px}
+.done span{font-size:16px;margin-top:1px}
+@media (min-width:900px){.done{left:auto;right:24px;width:420px}}
+
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
 
 /* tablet: elenco e cliente affiancati */
@@ -342,7 +379,7 @@ html.locked #home,html.locked #detail{overflow:hidden!important}
       <button class="pill glass help-btn" id="btn-help" aria-label="Aiuto: come funziona">?</button>
       <button class="pill glass" id="btn-settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Impostazioni</button>
     </div>
-    <h1 class="big-title">Clienti</h1>
+    <h1 class="big-title">Conti</h1><p class="subtitle">Chi deve pagare, in un colpo d'occhio. Il + rosso segna subito sul conto.</p>
     <div class="total glass"><small>Totale da incassare</small><b class="tab" id="tot">€ 0<span>,00</span></b><div class="meta" id="tot-meta"></div><div class="stats" id="tot-stats"></div></div>
     <div class="stato" id="stato" role="status"><i></i><span id="stato-txt">Caricamento…</span><button id="btn-refresh" type="button">Aggiorna</button></div>
     <div class="filters" id="filters" role="tablist" aria-label="Filtra i clienti">
@@ -356,7 +393,7 @@ html.locked #home,html.locked #detail{overflow:hidden!important}
       <span id="count"></span>
       <div class="seg glass" role="tablist"><button class="on" data-s="az">A–Z</button><button data-s="rec">Recenti</button><button data-s="imp">Importo</button></div>
     </div>
-    <div class="list" id="list"><div class="loading">Caricamento…</div></div>
+    <div class="list" id="list"><div class="grp glass"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
     <div class="rail glass hidden" id="rail"></div>
     <div class="dock"><div class="in">
       <label class="search glass">
@@ -386,9 +423,9 @@ html.locked #home,html.locked #detail{overflow:hidden!important}
       <div class="hint hidden" id="d-hint"></div>
       <div class="acts">
         <button class="btn rosso" id="btn-debt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Aggiungi al conto</button>
-        <button class="btn verde" id="btn-pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 12h14"/></svg>Ha pagato una parte</button>
+        <div class="pair2"><button class="btn verde" id="btn-pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 12h14"/></svg>Ha pagato una parte</button>
+        <button class="btn blu" id="btn-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="all-txt">Ha pagato tutto</span></button></div>
         <button class="btn vetro hidden" id="btn-remind">Prepara promemoria da inviare</button>
-        <button class="btn blu" id="btn-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="all-txt">Ha pagato tutto</span></button>
       </div>
       <div class="sec">Storico</div>
       <div class="mv-filters" id="mv-filters">
@@ -459,8 +496,10 @@ function avviso(titolo, sotto, err){
   document.querySelectorAll(".done").forEach(x=>x.remove());
   const d = document.createElement("div");
   d.className = "done" + (err ? " err" : "");
-  d.innerHTML = `<div><i>${err?CROSS:CHECK}</i><b>${esc(titolo)}</b>${sotto?`<span>${esc(sotto)}</span>`:""}</div>`;
+  d.innerHTML = `<div><i>${err?CROSS:CHECK}</i><div><b>${esc(titolo)}</b>${sotto?`<span>${esc(sotto)}</span>`:""}</div></div>`;
+  d.setAttribute("role","status");
   d.onclick = () => d.remove();
+  if(navigator.vibrate) navigator.vibrate(err ? [40,40,40] : 25);
   document.body.appendChild(d);
   setTimeout(()=>d.remove(), err ? 3500 : 2200);
 }
@@ -681,8 +720,9 @@ function disegnaLista(){
     const sel = corrente && corrente.id===c.id && wide() ? " sel" : "";
     const v = cls==="debt" ? `<b>${eur(c.saldo)}</b><small>da pagare</small>` : cls==="paid" ? `<b>${eur(-c.saldo)}</b><small>a credito</small>` : `<b>In pari</b>`;
     const sotto = [c.riconosci, ultimoTesto(c)].filter(Boolean).join(" · ");
-    return `<button class="cl ${cls}${sel}" data-id="${c.id}"><span class="av">${esc(iniziali(c.nome))}</span>
-      <span class="nm">${esc(c.nome)}<small>${esc(sotto)}</small>${fermo(c)?`<span class="badge">Fermo da ${giorniDa(c.ultimo)} giorni</span>`:""}</span><span class="v tab">${v}</span>${ARROW}</button>`;
+    return `<div class="cl ${cls}${sel}" data-id="${c.id}"><button class="cl-main" data-open="${c.id}" aria-label="Apri il conto di ${esc(c.nome)}"><span class="av">${esc(iniziali(c.nome))}</span>
+      <span class="nm">${esc(c.nome)}<small>${esc(sotto)}</small>${fermo(c)?`<span class="badge">Fermo da ${giorniDa(c.ultimo)} giorni</span>`:""}</span><span class="v tab">${v}</span></button>
+      <button class="quick" data-add="${c.id}" aria-label="Segna subito sul conto di ${esc(c.nome)}">+</button></div>`;
   };
   const gruppi = [];
   for(const c of l){
@@ -740,7 +780,12 @@ addEventListener("scroll", navSolida, {passive:true});
 $("#home").addEventListener("scroll", navSolida, {passive:true});
 $("#detail").addEventListener("scroll", navSolida, {passive:true});
 
-$("#list").onclick = e => { const id = e.target.closest(".cl")?.dataset.id; if(id) apri(id); };
+$("#list").onclick = e => {
+  const add = e.target.closest("[data-add]")?.dataset.add;
+  if(add){ apri(add); foglioImporto("debito"); return; }
+  const id = e.target.closest("[data-open]")?.dataset.open;
+  if(id) apri(id);
+};
 $("#q").oninput = disegnaLista;
 $("#q-clr").onclick = e => { e.preventDefault(); $("#q").value = ""; disegnaLista(); };
 $("#btn-new").onclick = () => foglioCliente(null);
@@ -1106,7 +1151,7 @@ function foglioImporto(tipo){
     <p class="aid" id="f-aid"></p>
     ${conListino ? `<div class="seg2"><button data-m="listino">Dal listino</button><button data-m="tasti">Calcolatrice</button></div>` : ""}
     <div id="m-listino" class="${conListino?"":"hidden"}">
-      <div class="prods">${prodotti.map(p=>`<button data-p="${p.id}"><b>${esc(p.nome)}</b><span class="tab">${eur(p.prezzo)}</span><i class="n hidden"></i></button>`).join("")}</div>
+      <div class="prods">${prodotti.map(p=>`<div class="prod" data-prod="${p.id}"><button class="main" data-p="${p.id}" aria-label="Aggiungi ${esc(p.nome)}"><b>${esc(p.nome)}</b><span class="tab">${eur(p.prezzo)}</span></button><span class="step hidden"><button data-minus="${p.id}" aria-label="Togli uno">−</button><b class="n">0</b><button data-plus="${p.id}" aria-label="Aggiungi uno">+</button></span></div>`).join("")}</div>
       <div class="cart hidden"><span id="cart-txt"></span><button id="cart-clr">Svuota</button></div>
     </div>
     <div id="m-tasti" class="${conListino?"hidden":""}">
@@ -1126,7 +1171,7 @@ function foglioImporto(tipo){
         ex.textContent = modo==="tasti" && OPS.test(expr) ? mostraExpr(expr) + " =" : modo==="tasti" && expr ? mostraExpr(expr) : "";
         const aid = el.querySelector("#f-aid");
         if(!d && n > corrente.saldo + 0.004) aid.innerHTML = `<b>È più del conto:</b> resterà a credito di ${eur(n - corrente.saldo)}. Va bene se sta pagando in anticipo.`;
-        else if(modo==="listino") aid.innerHTML = `Tocca i prodotti: <b>puoi toccare più volte</b> lo stesso, il numero sul pulsante è la quantità.`;
+        else if(modo==="listino") aid.innerHTML = `Tocca un prodotto per aggiungerlo; con <b>− e +</b> correggi la quantità senza ricominciare.`;
         else aid.innerHTML = d ? `Importi rapidi qui sotto, oppure calcolatrice: puoi fare anche <b>5 × 1,30</b>.` : `Scrivi quanto ti ha dato davvero: il resto del conto resta segnato.`;
         const troppo = n > IMPORTO_MAX;
         ok.disabled = !(n>0) || troppo;
@@ -1135,7 +1180,7 @@ function foglioImporto(tipo){
         el.querySelector("#m-listino").classList.toggle("hidden", modo!=="listino");
         el.querySelector("#m-tasti").classList.toggle("hidden", modo!=="tasti");
         if(conListino){
-          el.querySelectorAll(".prods button").forEach(b => { const q = carrello.get(b.dataset.p)||0; const i = b.querySelector(".n"); i.textContent = q; i.classList.toggle("hidden", !q); b.classList.toggle("on", q>0); });
+          el.querySelectorAll(".prod").forEach(b => { const q = carrello.get(b.dataset.prod)||0; b.querySelector(".n").textContent = q; b.querySelector(".step").classList.toggle("hidden", !q); b.classList.toggle("on", q>0); });
           el.querySelector(".cart").classList.toggle("hidden", !carrello.size);
           el.querySelector("#cart-txt").textContent = notaCarrello();
         }
@@ -1144,7 +1189,12 @@ function foglioImporto(tipo){
       el.querySelector(".chips").onclick = e => { const q = e.target.closest("button")?.dataset.q; if(q) calc.aggiungi(fmt(Number(q))); };
       if(conListino){
         el.querySelector(".seg2").onclick = e => { const m = e.target.closest("button")?.dataset.m; if(m){ modo = m; show(); } };
-        el.querySelector(".prods").onclick = e => { const id = e.target.closest("button")?.dataset.p; if(!id) return; carrello.set(id, (carrello.get(id)||0)+1); show(); };
+        el.querySelector(".prods").onclick = e => {
+          const minus = e.target.closest("[data-minus]")?.dataset.minus;
+          if(minus){ const q = (carrello.get(minus)||0)-1; q>0 ? carrello.set(minus,q) : carrello.delete(minus); show(); return; }
+          const id = e.target.closest("[data-plus]")?.dataset.plus || e.target.closest("[data-p]")?.dataset.p;
+          if(!id) return; carrello.set(id, (carrello.get(id)||0)+1); show();
+        };
         el.querySelector("#cart-clr").onclick = () => { carrello.clear(); show(); };
       }
       el.querySelector("[data-x]").onclick = chiudi;
